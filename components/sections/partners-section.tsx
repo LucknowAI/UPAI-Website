@@ -1,63 +1,63 @@
-import { Building2 } from "lucide-react"
-import Image from "next/image"
-import { partners } from "@/content/partners"
+import Image from "next/image";
+import { organisations, partnerCommunities, type Partner } from "@/content/partners";
 
-
-export default function PartnersSection() {
-	return (
-		<section id="partners" className="py-16 md:py-24 relative">
-			<div className="container relative">
-				<div className="text-center mb-16">
-					<div className="inline-block mb-4 p-2 bg-primary/10 rounded-lg">
-						<Building2 className="h-6 w-6 text-secondary" />
-					</div>
-					<h2 className="text-3xl font-bold tracking-tight mb-4">
-						Partners
-					</h2>
-					<p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-						Communities, colleges and companies we have run events with.
-					</p>
-				</div>
-
-				<div className="max-w-5xl mx-auto flex justify-center">
-					<div className="grid grid-cols-2 md:grid-cols-3 gap-12 md:gap-16 items-center justify-items-center place-content-center w-full">
-						{partners.map((partner, index) => (
-							<div
-								key={index}
-								className={`group relative flex items-center justify-center h-32 w-full ${index === partners.length - 1 && partners.length % 3 === 1 ? "col-span-2 md:col-span-1 md:col-start-2" : ""}`}
-							>
-								{partner.logo ? (
-									<>
-										<div className="relative flex items-center justify-center w-full h-full">
-											<Image
-												src={partner.logo}
-												alt={partner.name}
-												width={160}
-												height={80}
-												className="object-contain max-h-28 max-w-full z-10"
-											/>
-									
-											<div className="absolute inset-0 bg-black opacity-70 group-hover:opacity-0 transition-opacity duration-300 z-20"></div>
-										</div>
-										<div aria-hidden="true" className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center w-full h-full z-30">
-											<Image
-												src={partner.logo}
-												alt=""
-												width={160}
-												height={80}
-												className="object-contain max-h-28 max-w-full brightness-0 invert"
-											/>
-										</div>
-									</>
-								) : (
-									<Building2 className="h-10 w-10 text-muted-foreground" />
-								)}
-							</div>
-						))}
-					</div>
-				</div>
-			</div>
-		</section>
-	)
+function Tile({ partner }: { partner: Partner }) {
+  const dark = partner.tile === "dark";
+  const tile = (
+    <div
+      className={`flex h-24 flex-col items-center justify-center gap-1.5 rounded-xl border px-4 ${
+        dark ? "border-white/10 bg-[#111]" : "border-transparent bg-white"
+      }`}
+    >
+      <Image
+        src={partner.logo}
+        alt={partner.mark ? "" : partner.name}
+        width={160}
+        height={partner.mark ? 40 : 56}
+        className={`w-auto max-w-[85%] object-contain ${partner.mark ? "h-9" : "h-11"}`}
+      />
+      {partner.mark && (
+        <span className={`text-xs font-medium ${dark ? "text-gray-300" : "text-gray-700"}`}>
+          {partner.name}
+        </span>
+      )}
+    </div>
+  );
+  if (!partner.href) return tile;
+  return (
+    <a href={partner.href} target="_blank" rel="noopener noreferrer" className="block hover:opacity-90">
+      {tile}
+    </a>
+  );
 }
 
+export default function PartnersSection() {
+  return (
+    <section id="partners" className="py-16 md:py-24">
+      <div className="container max-w-5xl mx-auto px-4 space-y-12">
+        <div className="text-center space-y-3">
+          <h2 className="text-3xl md:text-4xl font-bold text-white">Partners</h2>
+          <p className="text-lg text-gray-300">Communities and organisations we have run events with.</p>
+        </div>
+        <div className="space-y-4">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400">Partner communities</h3>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {partnerCommunities.map((partner) => (
+              <Tile key={partner.name} partner={partner} />
+            ))}
+          </div>
+        </div>
+        <div className="space-y-4">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400">
+            Organisations we&apos;ve worked with
+          </h3>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {organisations.map((partner) => (
+              <Tile key={partner.name} partner={partner} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

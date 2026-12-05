@@ -1,13 +1,42 @@
-// Communities, colleges and companies UPAI Labs and Lucknow AI Labs have run
-// events with. Only list an organisation with its agreement to show its logo.
-export type Partner = { name: string; logo: string; href?: string };
+// Organisations shown in the partners section. Only list an organisation that
+// has agreed to show its logo.
+// mark: the logo is a symbol without the name, so the name is shown under it.
+// tile: "dark" for logos made for dark backgrounds.
+export type Partner = {
+  name: string;
+  logo: string;
+  href?: string;
+  mark?: boolean;
+  tile?: "dark";
+};
 
-export const partners: Partner[] = [
-  { name: "AI Community Lucknow", logo: "/ai-community-lucknow.png", href: "https://aicommunity.lucknow.dev/" },
-  { name: "GDG Lucknow", logo: "/gdglucknow.png" },
-  { name: "CIC Lucknow", logo: "/cic.png" },
-  { name: "C2AIR", logo: "/c2air.png" },
-  { name: "Tikaj", logo: "/tikaj.png" },
-  { name: "UMAGA Edutech", logo: "/umaga.png" },
-  { name: "Hunto AI", logo: "/huntoai.png" },
+// Independent communities we co-run events with.
+export const partnerCommunities: Partner[] = [
+  {
+    name: "GDG Lucknow",
+    logo: "/partners/gdg-lucknow.png",
+    href: "https://www.commudle.com/communities/gdg-lucknow",
+    tile: "dark",
+  },
+  { name: "CIC Lucknow", logo: "/partners/cic-lucknow.png", tile: "dark" },
+];
+
+// Companies, programmes and institutions that have supported our events.
+export const organisations: Partner[] = [
+  { name: "Google for Developers", logo: "/partners/google-for-developers.png", href: "https://developers.google.com/" },
+  { name: "Paytm AI", logo: "/partners/paytm-ai.png", href: "https://paytm.com/" },
+  { name: "InMobi", logo: "/partners/inmobi.svg", href: "https://www.inmobi.com/" },
+  { name: "Glance", logo: "/partners/glance.png", href: "https://glance.com/" },
+  { name: "JetBrains", logo: "/partners/jetbrains.svg", href: "https://www.jetbrains.com/", mark: true },
+  { name: "DigitalOcean", logo: "/partners/digitalocean.svg", href: "https://www.digitalocean.com/", mark: true },
+  { name: "MLH", logo: "/partners/mlh.svg", href: "https://mlh.io/" },
+  { name: ".xyz", logo: "/partners/xyz.png", href: "https://gen.xyz/" },
+  { name: "Commudle", logo: "/partners/commudle.png", href: "https://www.commudle.com/" },
+  { name: "Hunto AI", logo: "/partners/hunto-ai.png", href: "https://hunto.ai/", tile: "dark" },
+  { name: "SIIC IIT Kanpur", logo: "/partners/siic-iitk.png", href: "https://siicincubator.com/", mark: true },
+  { name: "UP Startup Mission", logo: "/partners/startinup.png", href: "https://startinup.up.gov.in/" },
+  { name: "Integral University", logo: "/partners/integral-university.png", href: "https://www.iul.ac.in/", mark: true },
+  { name: "LPCPS", logo: "/partners/lpcps.png", mark: true },
+  { name: "Tikaj", logo: "/partners/tikaj.png", tile: "dark" },
+  { name: "UMAGA Edutech", logo: "/partners/umaga.png" },
 ];

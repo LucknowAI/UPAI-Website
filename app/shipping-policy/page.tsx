@@ -1,0 +1,33 @@
+import { Metadata } from "next";
+import LegalPage, { EmailLink, Section } from "@/components/legal-page";
+
+export const metadata: Metadata = {
+  title: "Shipping and delivery | UPAI Labs",
+  description: "UPAI Labs Foundation does not sell or ship physical goods.",
+  alternates: { canonical: "/shipping-policy" },
+};
+
+export default function ShippingPolicyPage() {
+  return (
+    <LegalPage title="Shipping and delivery" updated="5 December 2026">
+      <p>UPAI Labs Foundation does not sell or ship physical goods.</p>
+
+      <Section title="Donations">
+        <p>
+          When you donate, Razorpay confirms the payment on screen, and a receipt reaches your email
+          as soon as the payment succeeds.
+        </p>
+      </Section>
+
+      <Section title="Events">
+        <p>Our events are free. You register for them on Commudle, and nothing is shipped.</p>
+      </Section>
+
+      <Section title="Questions">
+        <p>
+          Write to <EmailLink />.
+        </p>
+      </Section>
+    </LegalPage>
+  );
+}

@@ -2,12 +2,12 @@
   {
     "idx": 1,
     "question": "What is UPAI Labs?",
-    "answer": "UPAI Labs Foundation (Uttar Pradesh AI Labs) is a Section 8 not-for-profit company, incorporated in March 2025 and based in Lucknow. It builds the AI ecosystem in Tier-2 cities through community events, open-source projects, research and mentorship."
+    "answer": "UPAI Labs Foundation is a Section 8 not-for-profit company, incorporated in March 2025 and based in Lucknow. It builds the AI ecosystem in Uttar Pradesh through community events, open-source projects, research and mentorship."
   },
   {
     "idx": 2,
     "question": "How are UPAI Labs, Lucknow AI Labs and AI Community Lucknow related?",
-    "answer": "Lucknow AI Labs is the first chapter of UPAI Labs and has run events in Lucknow since November 2023. AI Community Lucknow (earlier TFUG Lucknow) is a separate, independent community that runs many events together with us. Our events page shows who organised each event."
+    "answer": "UPAI Labs Foundation is the registered not-for-profit. It runs two communities in Lucknow: AI Community Lucknow (formerly TFUG Lucknow), the open community for awareness sessions, workshops, events and hackathons, and Lucknow AI Labs, for research, open-source projects and deep-tech work. We also run events with partner communities such as GDG Lucknow and CIC Lucknow. Our events page shows who organised each event."
   },
   {
     "idx": 3,
@@ -17,7 +17,7 @@
   {
     "idx": 4,
     "question": "How do I join an event?",
-    "answer": "Events are announced and registered on Commudle (commudle.com/communities/upai-labs) and in our WhatsApp and Discord groups. Upcoming events are also listed on our events page."
+    "answer": "Events are announced on Commudle, on the pages of AI Community Lucknow (commudle.com/communities/tfug-lucknow) and Lucknow AI Labs (commudle.com/communities/upai-labs), and in our WhatsApp and Discord groups. Upcoming events are also listed on our events page."
   },
   {
     "idx": 5,
@@ -36,7 +36,7 @@
   },
   {
     "idx": 8,
-    "question": "Are you opening chapters in other cities?",
-    "answer": "Lucknow is our first chapter. We open a new chapter once the one before it can run on its own. If you would like to start one in your city, tell us through the contact form."
+    "question": "Are you starting in other cities?",
+    "answer": "Lucknow is where we started. We grow one city at a time, once the work in the last city can run on its own. If you would like to start something in your city, tell us through the contact form."
   }
 ]
