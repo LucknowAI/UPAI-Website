@@ -67,7 +67,7 @@ export default function GetInvolvedSection() {
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             <span className="text-white">Build it </span>
-            <span className="text-gray-500">with us</span>
+            <span className="text-gray-400">with us</span>
           </h2>
         </div>
 
@@ -81,7 +81,7 @@ export default function GetInvolvedSection() {
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="group flex flex-col rounded-2xl bg-[#111] border border-white/10 p-6 hover:border-white/30 transition-colors"
               >
-                <Icon className="h-8 w-8 text-gray-500 group-hover:text-secondary transition-colors" />
+                <Icon className="h-8 w-8 text-gray-400 group-hover:text-secondary transition-colors" />
                 <h3 className="mt-4 text-lg font-bold text-white">{title}</h3>
                 <p className="mt-2 text-sm text-gray-400 flex-1">{description}</p>
                 <span className="mt-4 text-sm text-white underline underline-offset-4 group-hover:text-secondary">

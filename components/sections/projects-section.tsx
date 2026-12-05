@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Github, ExternalLink } from "lucide-react";
-import { activeProjects, ALL_PROJECTS_URL } from "@/content/projects";
+import { projects, ALL_PROJECTS_URL } from "@/content/projects";
 
 export default function ProjectsSection() {
   return (
@@ -19,7 +19,7 @@ export default function ProjectsSection() {
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
             <span className="text-white">Built in the </span>
-            <span className="text-gray-500">open</span>
+            <span className="text-gray-400">open</span>
           </h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
             Everything our community builds is open source on{" "}
@@ -31,7 +31,7 @@ export default function ProjectsSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {activeProjects.map((project) => (
+          {projects.map((project) => (
             <div
               key={project.name}
               className="group flex flex-col rounded-2xl bg-[#111] border border-white/10 overflow-hidden hover:border-white/20 transition-all duration-300 shadow-xl"
@@ -69,7 +69,7 @@ export default function ProjectsSection() {
                       <ExternalLink className="w-4 h-4" /> {project.live.label}
                     </Link>
                   )}
-                  <span className="ml-auto text-xs text-gray-500">Updated {project.updated}</span>
+                  <span className="ml-auto text-xs text-gray-400">Updated {project.updated}</span>
                 </div>
               </div>
             </div>

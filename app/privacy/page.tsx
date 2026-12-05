@@ -1,53 +1,65 @@
-import Navbar from "@/components/navbar";
-import Footer from "@/components/footer";
 import { Metadata } from "next";
+import LegalPage, { EmailLink, Section } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   title: "Privacy | UPAI Labs",
-  description: "What UPAI Labs does with the details you send through this website.",
+  description: "What UPAI Labs Foundation does with the details you share through this website.",
   alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-black">
-      <Navbar />
-      <main className="flex-1 pt-28 pb-20">
-        <div className="container max-w-3xl mx-auto px-4 space-y-6 text-gray-300 leading-relaxed">
-          <h1 className="text-4xl font-bold text-white">Privacy</h1>
-          <p>
-            This page explains what UPAI Labs Foundation does with the details you share through
-            upailabs.org.
-          </p>
+    <LegalPage title="Privacy" updated="5 December 2026">
+      <p>
+        This page explains what UPAI Labs Foundation does with the details you share through
+        upailabs.org.
+      </p>
 
-          <h2 className="text-2xl font-bold text-white pt-4">The contact form</h2>
-          <p>
-            When you send a message, we receive your name, email address, the topic you chose and
-            your message, by email at hello@upailabs.org. We use them only to reply to you. We do
-            not add you to a mailing list and we do not share your details with anyone outside the
-            UPAI Labs team.
-          </p>
+      <Section title="The contact form">
+        <p>
+          When you send a message, we receive your name, email address, the topic you chose and
+          your message, by email at our team address. We use them only to reply to you. We do not
+          add you to a mailing list and we do not share your details outside the UPAI Labs team.
+        </p>
+      </Section>
 
-          <h2 className="text-2xl font-bold text-white pt-4">Cookies and tracking</h2>
-          <p>This website does not use cookies or analytics to track you.</p>
+      <Section title="Donations">
+        <p>
+          Razorpay processes every payment. We receive your email address, phone number, the amount,
+          the date and the payment ID, plus anything you choose to add: your name, PAN, postal
+          address, and whether we may thank you by name. We never see or store your card or bank
+          details.
+        </p>
+        <p>
+          We use these details to send receipts, keep the accounts and tax records the law requires,
+          check that we can accept your donation, and contact you about it. Only our directors and
+          our accountant can see them. We share them with tax or other authorities only when the law
+          requires it.
+        </p>
+        <p>
+          We never publish donation amounts or contact details, and we thank donors by name only if
+          they ask us to. We keep donation records for eight years, as the Companies Act requires for
+          accounts, and then delete them.
+        </p>
+      </Section>
 
-          <h2 className="text-2xl font-bold text-white pt-4">Other websites</h2>
-          <p>
-            Event registrations happen on Commudle, and some links go to WhatsApp, Discord, GitHub,
-            YouTube and Medium. Those sites have their own privacy policies.
-          </p>
+      <Section title="Cookies and tracking">
+        <p>This website does not use cookies or analytics to track you.</p>
+      </Section>
 
-          <h2 className="text-2xl font-bold text-white pt-4">Your choices</h2>
-          <p>
-            To see, correct or delete what you sent us, email{" "}
-            <a href="mailto:hello@upailabs.org" className="underline hover:text-white">
-              hello@upailabs.org
-            </a>
-            .
-          </p>
-        </div>
-      </main>
-      <Footer />
-    </div>
+      <Section title="Other websites">
+        <p>
+          Payments go through Razorpay. Event registrations happen on Commudle, and some links lead
+          to WhatsApp, Discord, GitHub and YouTube. Each of these has its own privacy policy.
+        </p>
+      </Section>
+
+      <Section title="Your choices">
+        <p>
+          To see, correct or delete what you have shared with us, email <EmailLink />. We keep
+          donation records for as long as the law requires, even if you ask us to delete them.
+        </p>
+      </Section>
+    </LegalPage>
   );
 }
