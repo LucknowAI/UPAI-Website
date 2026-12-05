@@ -46,7 +46,7 @@ export default function ResearchSection() {
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
             <span className="text-white">Our </span>
-            <span className="text-gray-500">Research</span>
+            <span className="text-gray-400">Research</span>
           </h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
             We want Uttar Pradesh to produce AI research, not only use it. That starts with reading

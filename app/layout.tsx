@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     siteName: "UPAI Labs",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/team.jpg", width: 1600, height: 823, alt: "The UPAI Labs team" }],
+    images: [{ url: "/team.jpg", width: 1200, height: 617, alt: "The UPAI Labs team" }],
   },
   twitter: {
     card: "summary_large_image",

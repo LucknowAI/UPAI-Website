@@ -27,6 +27,16 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  // Escape closes the mobile menu.
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [mobileMenuOpen])
+
   return (
     <header
       className={cn(
@@ -41,7 +51,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav aria-label="Main" className="hidden md:flex items-center gap-6">
           {navItems.map((item) => (
             <Link
               key={item.name}
@@ -62,6 +72,8 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 text-foreground hover:text-primary transition-colors"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -70,8 +82,8 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-card/95 backdrop-blur-sm border-b border-white/10">
-          <nav className="container py-4 flex flex-col">
+        <div id="mobile-menu" className="md:hidden bg-card/95 backdrop-blur-sm border-b border-white/10">
+          <nav aria-label="Main" className="container py-4 flex flex-col">
             {navItems.map((item) => (
               <Link
                 key={item.name}
