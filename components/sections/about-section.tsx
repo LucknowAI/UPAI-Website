@@ -3,6 +3,19 @@ import { Button } from "@/components/ui/button";
 import { Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { organisation } from "@/content/organisation";
+
+const facts: [string, string][] = [
+  ["Legal name", organisation.legalName],
+  ["Type", "Section 8 not-for-profit company (Companies Act, 2013)"],
+  ["CIN", organisation.cin],
+  ["Incorporated", "March 2025, Registrar of Companies, Kanpur"],
+  ["Registered office", organisation.registeredOffice.join(", ")],
+  ["Directors", "Prashant Kumar Shukla, Ankit Kumar Pal, Abhishek Sahu"],
+  ["Communities", "AI Community Lucknow, Lucknow AI Labs"],
+  ["Registrations", "12A, 80G and CSR-1 applied for, not yet granted"],
+  ["Foreign contributions", "Not registered under FCRA"],
+];
 
 export default function AboutSection() {
   return (
@@ -11,7 +24,7 @@ export default function AboutSection() {
         {/* About AI Button - Centered */}
         <div className="flex justify-center mb-8">
           <div className="px-6 py-2 bg-[#111] border border-white/10 rounded-full shadow-lg">
-            <p className="text-xl font-medium text-white"><span className="mr-2">•</span>About UPAI Labs</p>
+            <p className="text-xl font-medium text-white"><span aria-hidden="true" className="mr-2">•</span>About UPAI Labs</p>
           </div>
         </div>
 
@@ -32,7 +45,7 @@ export default function AboutSection() {
                 UPAI Labs Foundation is a Section 8 not-for-profit company that builds AI ecosystems in India's Tier-2 cities, starting with Uttar Pradesh. Its founders saw first-hand how little mentorship and research culture exists outside the metros, and started UPAI Labs to open up AI education, open-source research and collaboration to everyone.
               </p>
               <p className="text-gray-400 text-base leading-relaxed">
-                The Lucknow chapter, Lucknow AI Labs, is the organisation's founding chapter and flagship community. It operates as the nucleus of Lucknow's growing AI ecosystem, running workshops, hackathons, research collaborations, and mentorship programmes that serve students, professionals, entrepreneurs, and researchers across Uttar Pradesh.
+                In Lucknow we run two communities: AI Community Lucknow, the open community for awareness sessions, workshops, events and hackathons, and Lucknow AI Labs, where members build open-source projects and do research. Lucknow AI Labs held its first meetup in November 2023, and the Foundation was incorporated in March 2025.
               </p>
             </div>
           </div>
@@ -119,33 +132,12 @@ export default function AboutSection() {
           <div className="bg-[#111] border border-white/10 rounded-2xl p-8">
             <h2 className="text-2xl font-bold text-white mb-6">The organisation</h2>
             <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 text-sm">
-              <div>
-                <dt className="text-gray-400">Legal name</dt>
-                <dd className="text-white">UPAI Labs Foundation</dd>
-              </div>
-              <div>
-                <dt className="text-gray-400">Type</dt>
-                <dd className="text-white">Section 8 not-for-profit company (Companies Act, 2013)</dd>
-              </div>
-              <div>
-                <dt className="text-gray-400">Incorporated</dt>
-                <dd className="text-white">March 2025, Registrar of Companies, Kanpur</dd>
-              </div>
-              <div>
-                <dt className="text-gray-400">Based in</dt>
-                <dd className="text-white">Lucknow, Uttar Pradesh</dd>
-              </div>
-              <div>
-                <dt className="text-gray-400">Directors</dt>
-                <dd className="text-white">Prashant Kumar Shukla, Ankit Kumar Pal, Abhishek Sahu</dd>
-              </div>
-              <div>
-                <dt className="text-gray-400">Chapters</dt>
-                <dd className="text-white">
-                  Lucknow AI Labs (Chapter 1,{" "}
-                  <a href="https://lucknowai.github.io" className="underline hover:text-secondary">lucknowai.github.io</a>)
-                </dd>
-              </div>
+              {facts.map(([term, value]) => (
+                <div key={term}>
+                  <dt className="text-gray-400">{term}</dt>
+                  <dd className="text-white">{value}</dd>
+                </div>
+              ))}
             </dl>
           </div>
         </div>

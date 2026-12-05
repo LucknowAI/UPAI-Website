@@ -19,7 +19,11 @@ const nextConfig = {
   output: 'standalone',
   async redirects() {
     // The old hero button pointed to /contact, which never existed.
-    return [{ source: '/contact', destination: '/contact_us', permanent: true }];
+    return [
+      { source: '/contact', destination: '/contact_us', permanent: true },
+      // Chapters became part of the About page.
+      { source: '/labs', destination: '/about#organisation', permanent: true },
+    ];
   },
   images: {
     // Serve images as they are, without the /_next/image optimizer.
