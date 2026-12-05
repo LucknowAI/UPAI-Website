@@ -47,7 +47,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Quick Links</h3>
+            <h2 className="font-semibold mb-4">Quick Links</h2>
             <ul className="space-y-2">
               <li>
                 <Link href="/about" className="text-muted-foreground hover:text-secondary transition-colors">
@@ -57,11 +57,6 @@ export default function Footer() {
               <li>
                 <Link href="/events" className="text-muted-foreground hover:text-secondary transition-colors">
                   Events
-                </Link>
-              </li>
-              <li>
-                <Link href="/labs" className="text-muted-foreground hover:text-secondary transition-colors">
-                  Chapters
                 </Link>
               </li>
               <li>
@@ -79,17 +74,17 @@ export default function Footer() {
                   FAQs
                 </Link>
               </li>
+              <li>
+                <Link href="/support" className="text-muted-foreground hover:text-secondary transition-colors">
+                  Support us
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Resources</h3>
+            <h2 className="font-semibold mb-4">Resources</h2>
             <ul className="space-y-2">
-              <li>
-                <Link href="https://medium.com/@aadityaura_26777" className="text-muted-foreground hover:text-secondary transition-colors" target="_blank" rel="noopener noreferrer">
-                  Blog (Medium)
-                </Link>
-              </li>
               <li>
                 <Link href="https://lucknowai.github.io/resources/" className="text-muted-foreground hover:text-secondary transition-colors" target="_blank" rel="noopener noreferrer">
                   Learning resources
@@ -114,7 +109,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Contact Us</h3>
+            <h2 className="font-semibold mb-4">Contact Us</h2>
             <ul className="space-y-2">
               <li className="flex items-start gap-2">
                 <MapPin className="h-5 w-5 shrink-0 text-muted-foreground mt-0.5" />
