@@ -98,8 +98,8 @@ export default function EventsSection({ variant = "home" }: { variant?: "home" |
           </Heading>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
             Meetups, workshops, study jams, paper reading sessions, summits and hackathons in
-            Lucknow, many of them run with AI Community Lucknow, GDG Lucknow and colleges across
-            the city.
+            Lucknow, run by AI Community Lucknow and Lucknow AI Labs, often together with GDG
+            Lucknow, CIC Lucknow and colleges across the city.
           </p>
         </div>
 

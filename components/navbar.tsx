@@ -12,7 +12,6 @@ const navItems = [
   { name: "Chapters", href: "/labs" },
   { name: "Research", href: "/research" },
   { name: "Projects", href: "/projects" },
-  { name: "Blogs", href: "/blogs" },
   { name: "FAQs", href: "/faqs" },
 ]
 

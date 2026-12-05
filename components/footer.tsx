@@ -86,11 +86,6 @@ export default function Footer() {
             <h3 className="font-semibold mb-4">Resources</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="https://medium.com/@aadityaura_26777" className="text-muted-foreground hover:text-secondary transition-colors" target="_blank" rel="noopener noreferrer">
-                  Blog (Medium)
-                </Link>
-              </li>
-              <li>
                 <Link href="https://lucknowai.github.io/resources/" className="text-muted-foreground hover:text-secondary transition-colors" target="_blank" rel="noopener noreferrer">
                   Learning resources
                 </Link>
