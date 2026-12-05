@@ -1,6 +1,14 @@
 import Link from "next/link"
-import { Zap, Github, Linkedin, Youtube, MapPin } from "lucide-react"
+import { Zap, Github, Linkedin, MapPin, Phone } from "lucide-react"
 import { RiTwitterXLine, RiDiscordLine } from 'react-icons/ri';
+import { organisation } from "@/content/organisation";
+
+const POLICY_LINKS = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/refund-policy", label: "Refunds" },
+  { href: "/shipping-policy", label: "Shipping" },
+];
 
 export default function Footer() {
   return (
@@ -109,9 +117,26 @@ export default function Footer() {
             <h3 className="font-semibold mb-4">Contact Us</h3>
             <ul className="space-y-2">
               <li className="flex items-start gap-2">
-                <MapPin className="h-5 w-5 text-muted-foreground mt-0.5" />
-                <span className="text-muted-foreground">Lucknow, Uttar Pradesh, India</span>
+                <MapPin className="h-5 w-5 shrink-0 text-muted-foreground mt-0.5" />
+                <address className="not-italic text-muted-foreground">
+                  {organisation.registeredOffice.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </address>
               </li>
+              {organisation.phone && (
+                <li className="flex items-start gap-2">
+                  <Phone className="h-5 w-5 shrink-0 text-muted-foreground mt-0.5" />
+                  <a
+                    href={`tel:${organisation.phone.replace(/\s/g, "")}`}
+                    className="text-muted-foreground hover:text-secondary transition-colors"
+                  >
+                    {organisation.phone}
+                  </a>
+                </li>
+              )}
               <li className="flex items-start gap-2">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -139,15 +164,34 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm text-muted-foreground">
-            © 2025-{new Date().getFullYear()} UPAI Labs Foundation, a Section 8 not-for-profit company, Lucknow.
-          </p>
-          <div className="flex gap-4 mt-4 md:mt-0">
-            <Link href="/privacy" className="text-sm text-muted-foreground hover:text-secondary transition-colors">
-              Privacy
-            </Link>
+        <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between gap-6">
+          <div className="text-sm text-muted-foreground space-y-1">
+            <p>
+              © 2025-{new Date().getFullYear()} {organisation.legalName}, a {organisation.type}.
+            </p>
+            <p>
+              CIN {organisation.cin}. Registered office: {organisation.registeredOffice.join(", ")}.
+            </p>
+            {organisation.grievanceContact && (
+              <p>
+                Grievances: {organisation.grievanceContact},{" "}
+                <a href={`mailto:${organisation.email}`} className="hover:text-secondary transition-colors">
+                  {organisation.email}
+                </a>
+              </p>
+            )}
           </div>
+          <nav aria-label="Policies" className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {POLICY_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-muted-foreground hover:text-secondary transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>
