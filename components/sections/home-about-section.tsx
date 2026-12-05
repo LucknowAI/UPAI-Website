@@ -27,7 +27,7 @@ export default function HomeAboutSection() {
               <div>
                 <h3 className="text-lg font-bold text-white mb-1">Who we are</h3>
                 <p className="text-gray-400 text-sm">
-                  UPAI Labs Foundation (Uttar Pradesh AI Labs) is a Section 8 not-for-profit company, incorporated in March 2025 and based in Lucknow. We build the AI ecosystem in Tier-2 cities through community, open source and research.
+                  UPAI Labs Foundation is a Section 8 not-for-profit company, incorporated in March 2025 and based in Lucknow. We build the AI ecosystem in Uttar Pradesh through community, open source and research.
                 </p>
               </div>
 
@@ -68,18 +68,19 @@ export default function HomeAboutSection() {
                 />
               </div>
               
-              {/* Video placeholder */}
-              <div className="rounded-xl overflow-hidden bg-gray-800 flex items-center justify-center h-40">
+              {/* Talks on YouTube */}
               <Link
-                  href="https://www.youtube.com/@lucknowailabs/videos"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Watch our talks on YouTube"
-                  className="w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center hover:bg-gray-600 transition-colors"
-                >
-                  <Play className="h-6 w-6 text-white" />
-                </Link>
-              </div>
+                href="https://www.youtube.com/@lucknowailabs/videos"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xl h-40 border border-white/10 bg-white/[0.03] p-5 flex flex-col justify-between hover:border-white/30 transition-colors"
+              >
+                <Play className="h-6 w-6 text-secondary" />
+                <span>
+                  <span className="block font-semibold text-white">Talks and sessions</span>
+                  <span className="block text-sm text-gray-300">Watch on YouTube</span>
+                </span>
+              </Link>
             </div>
             
             {/* Team image */}

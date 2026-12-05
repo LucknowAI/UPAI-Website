@@ -1,6 +1,7 @@
 // Open-source projects shown on /projects and counted on the home page.
 // Descriptions come from each repository's README. "updated" is the month of
-// the last commit when this list was refreshed (November 2026).
+// the last commit when this list was refreshed (December 2026); "active" marks
+// projects with commits in the last three months.
 // The Lucknow AI Labs site keeps the full list, including earlier projects:
 export const ALL_PROJECTS_URL = "https://lucknowai.github.io/projects/";
 
@@ -12,9 +13,10 @@ export type Project = {
   live?: { href: string; label: string };
   updated: string;
   featured?: boolean;
+  active?: boolean;
 };
 
-export const activeProjects: Project[] = [
+export const projects: Project[] = [
   {
     name: "NAWAB AI",
     summary:
@@ -22,6 +24,7 @@ export const activeProjects: Project[] = [
     repo: "https://github.com/LucknowAI/nawab",
     image: "/nawab-ai.jpg",
     updated: "Nov 2026",
+    active: true,
     featured: true,
   },
   {
@@ -31,7 +34,7 @@ export const activeProjects: Project[] = [
     repo: "https://github.com/LucknowAI/Awadhi",
     image: "/Project_Awadhi.jpg",
     live: { href: "https://awadhi-language.vercel.app/", label: "Visit the Awadhi website" },
-    updated: "Nov 2026",
+    updated: "Feb 2026",
     featured: true,
   },
   {
@@ -40,6 +43,7 @@ export const activeProjects: Project[] = [
       "Private, offline AI chat for Android. Runs open LLMs on the phone with llama.cpp, including question answering over your own documents and a tool-calling agent.",
     repo: "https://github.com/LucknowAI/loki_llm",
     updated: "Nov 2026",
+    active: true,
     featured: true,
   },
   {
@@ -48,6 +52,7 @@ export const activeProjects: Project[] = [
       "One place for the tech events happening in Lucknow. Being rebuilt to read public event listings once a day.",
     repo: "https://github.com/LucknowAI/lucknow-live-events",
     updated: "Nov 2026",
+    active: true,
     featured: true,
   },
   {
@@ -55,7 +60,8 @@ export const activeProjects: Project[] = [
     summary:
       "Networking matchmaking for events: matches attendees by profile and interests so people find the right people to talk to.",
     repo: "https://github.com/LucknowAI/Bridge",
-    updated: "Oct 2026",
+    updated: "Nov 2026",
+    active: true,
     featured: true,
   },
   {
