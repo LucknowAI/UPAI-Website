@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, Mail, MapPin, Star } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { organisation } from "@/content/organisation";
 import {
   CONTACT_CATEGORIES,
   CONTACT_EMAIL,
@@ -96,30 +97,49 @@ export default function ContactSection() {
             <div className="inline-block mb-4 p-2 bg-primary/10 rounded-lg">
               <Star className="h-6 w-6 text-secondary" />
             </div>
-            <h2 className="text-3xl font-bold tracking-tight mb-6">
-              Join Our Community
-            </h2>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">
+              Contact UPAI Labs
+            </h1>
             <p className="text-xl mb-8 text-muted-foreground">
-              Be part of Uttar Pradesh&apos;s growing AI ecosystem. Connect with
-              like-minded individuals, learn from experts, and contribute to
-              innovative projects.
+              Write to us about partnerships, sponsorship, volunteering,
+              research or anything else.
             </p>
 
             <div className="space-y-4 mb-8">
               <div className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-secondary mt-0.5" />
+                <MapPin className="h-5 w-5 shrink-0 text-secondary mt-0.5" />
                 <div>
-                  <h3 className="font-medium">Location</h3>
-                  <p className="text-muted-foreground">
-                    Lucknow, Uttar Pradesh, India
-                  </p>
+                  <h2 className="font-medium">Registered office</h2>
+                  <address className="not-italic text-muted-foreground">
+                    {organisation.legalName}
+                    {organisation.registeredOffice.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </address>
                 </div>
               </div>
 
+              {organisation.phone && (
+                <div className="flex items-start gap-3">
+                  <Phone className="h-5 w-5 shrink-0 text-secondary mt-0.5" />
+                  <div>
+                    <h2 className="font-medium">Phone</h2>
+                    <a
+                      href={`tel:${organisation.phone.replace(/\s/g, "")}`}
+                      className="text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      {organisation.phone}
+                    </a>
+                  </div>
+                </div>
+              )}
+
               <div className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-secondary mt-0.5" />
+                <Mail className="h-5 w-5 shrink-0 text-secondary mt-0.5" />
                 <div>
-                  <h3 className="font-medium">Email</h3>
+                  <h2 className="font-medium">Email</h2>
                   <p className="text-muted-foreground">
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
@@ -131,16 +151,18 @@ export default function ContactSection() {
                 </div>
               </div>
             </div>
-            <Button asChild size="lg" variant="secondary" className="gap-2 group">
+            <p className="text-muted-foreground">
+              Looking for events and workshops?{" "}
               <Link
-                href="https://chat.whatsapp.com/IAM2fp4IoLiGbuI6ZeNfzH"
+                href="https://aicommunity.lucknow.dev/"
                 target="_blank"
                 rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-foreground underline underline-offset-4 hover:text-secondary"
               >
-                Become a Member
-                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                Join AI Community Lucknow
+                <ArrowRight className="h-4 w-4" />
               </Link>
-            </Button>
+            </p>
           </div>
 
           {/* Right Form Column */}

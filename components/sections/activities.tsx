@@ -11,37 +11,37 @@ const activities = [
     title: "Meetups, workshops and study jams",
     description:
       "Hands-on sessions on AI tools and techniques, run with colleges and communities across Lucknow.",
-    icon: <MdCastForEducation className="h-10 w-10 text-gray-500" />,
+    icon: <MdCastForEducation className="h-10 w-10 text-gray-400" />,
   },
   {
     title: "Hackathons",
     description:
       "From 24-hour online sprints to Hack-e-Awadh, which received about 120 submissions in 2026.",
-    icon: <BsRobot className="h-10 w-10 text-gray-500" />,
+    icon: <BsRobot className="h-10 w-10 text-gray-400" />,
   },
   {
     title: "Paper reading and research",
     description:
       "Regular sessions on recent machine learning papers, and our own research, working towards a first publication.",
-    icon: <BsMotherboard className="h-10 w-10 text-gray-500" />,
+    icon: <BsMotherboard className="h-10 w-10 text-gray-400" />,
   },
   {
     title: "Open source",
     description:
       "Community-built projects such as NAWAB AI, Loki LLM and Lucknow Tech Events, open for anyone to contribute.",
-    icon: <LuLayoutGrid className="h-10 w-10 text-gray-500" />,
+    icon: <LuLayoutGrid className="h-10 w-10 text-gray-400" />,
   },
   {
     title: "Indian languages",
     description:
       "Data and tools for low-resource languages, starting with Awadhi and its 38 million speakers.",
-    icon: <BsGraphUp className="h-10 w-10 text-gray-500" />,
+    icon: <BsGraphUp className="h-10 w-10 text-gray-400" />,
   },
   {
     title: "Mentorship",
     description:
       "Students and early-career engineers learn alongside experienced practitioners on real projects.",
-    icon: <BsFileEarmarkText className="h-10 w-10 text-gray-500" />,
+    icon: <BsFileEarmarkText className="h-10 w-10 text-gray-400" />,
   },
 ];
 
@@ -53,7 +53,7 @@ export default function Activities() {
       <div className="container relative z-10">
         <div className="text-center mb-16">
           <div className="inline-block mb-4 p-2 bg-primary/10 rounded-lg">
-            <Cpu className="h-10 w-10 text-gray-500" />
+            <Cpu className="h-10 w-10 text-gray-400" />
           </div>
 
           <div className="flex justify-center mb-6">

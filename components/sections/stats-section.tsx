@@ -1,17 +1,20 @@
-import { activeProjects } from "@/content/projects";
+import { projects } from "@/content/projects";
 import { pastEvents } from "@/lib/events";
 
 // Numbers are calculated from the content files, so they always match what the
-// site actually lists. The member count is the community's own figure.
+// site actually lists. The member count is AI Community Lucknow's figure on Commudle.
 export default function StatsSection() {
   const past = pastEvents();
   const hackathons = past.filter((e) => e.type === "hackathon").length;
 
   const stats = [
-    { value: "5,000+", label: "Community members" },
-    { value: String(past.length), label: "Events since November 2023" },
+    { value: "5,000+", label: "Members in AI Community Lucknow" },
+    { value: String(past.length), label: "Events run or co-run since November 2023" },
     { value: String(hackathons), label: "Hackathons" },
-    { value: String(activeProjects.length), label: "Active open-source projects" },
+    {
+      value: String(projects.length),
+      label: `Open-source projects, ${projects.filter((p) => p.active).length} in active development`,
+    },
   ];
 
   return (
@@ -34,7 +37,7 @@ export default function StatsSection() {
           <p className="mt-10 text-center text-sm text-muted-foreground">
             Events counted from{" "}
             <a href="/events" className="underline hover:text-primary">our events list</a>,
-            including those run with AI Community Lucknow and other partner communities.
+            run by our two communities or together with partner communities. Member count from Commudle, December 2026.
           </p>
         </div>
       </section>
