@@ -54,7 +54,7 @@ function UpcomingCard({ event }: { event: EventItem }) {
             .join(" · ")}
         </p>
       )}
-      <p className="text-gray-500 text-sm mt-1">{event.organisers}</p>
+      <p className="text-gray-400 text-sm mt-1">{event.organisers}</p>
       {href && (
         <a
           href={href}
@@ -94,12 +94,12 @@ export default function EventsSection({ variant = "home" }: { variant?: "home" |
           </div>
           <Heading className="text-4xl md:text-5xl font-bold mb-4">
             <span className="text-white">{past.length} events </span>
-            <span className="text-gray-500">since November 2023</span>
+            <span className="text-gray-400">since November 2023</span>
           </Heading>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
             Meetups, workshops, study jams, paper reading sessions, summits and hackathons in
-            Lucknow, many of them run with AI Community Lucknow, GDG Lucknow and colleges across
-            the city.
+            Lucknow, run by AI Community Lucknow and Lucknow AI Labs, often together with GDG
+            Lucknow, CIC Lucknow and colleges across the city.
           </p>
         </div>
 
@@ -123,7 +123,7 @@ export default function EventsSection({ variant = "home" }: { variant?: "home" |
             <ul className="divide-y divide-white/10 border-y border-white/10">
               {past.slice(0, 5).map((e) => (
                 <li key={e.date + e.title} className="py-3 flex flex-col md:flex-row md:items-center gap-1 md:gap-6">
-                  <span className="text-gray-500 text-sm md:w-40 shrink-0">{formatEventDate(e.date)}</span>
+                  <span className="text-gray-400 text-sm md:w-40 shrink-0">{formatEventDate(e.date)}</span>
                   <span className="text-white">
                     <EventTitle event={e} />
                     <TypeBadge type={e.type} />
@@ -161,8 +161,8 @@ export default function EventsSection({ variant = "home" }: { variant?: "home" |
                         <td className="px-4 py-3 text-white">
                           <EventTitle event={e} />
                           <TypeBadge type={e.type} />
-                          {e.venue && <div className="text-gray-500 text-xs mt-1">{e.venue}</div>}
-                          {e.note && <div className="text-gray-500 text-xs mt-1">{e.note}</div>}
+                          {e.venue && <div className="text-gray-400 text-xs mt-1">{e.venue}</div>}
+                          {e.note && <div className="text-gray-400 text-xs mt-1">{e.note}</div>}
                         </td>
                         <td className="px-4 py-3 text-gray-400">{e.organisers}</td>
                       </tr>
@@ -174,7 +174,7 @@ export default function EventsSection({ variant = "home" }: { variant?: "home" |
           ))}
 
         {full && (
-          <p className="mt-10 text-center text-gray-500 text-sm">
+          <p className="mt-10 text-center text-gray-400 text-sm">
             &ldquo;Organised by&rdquo; shows the host named on the event page or on Commudle. AI
             Community Lucknow was earlier called TFUG Lucknow. Event recaps live on the{" "}
             <a href="https://lucknowai.github.io/events/" className="underline hover:text-white">

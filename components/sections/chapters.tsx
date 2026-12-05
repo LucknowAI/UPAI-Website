@@ -21,7 +21,7 @@ export default function Chapters() {
         <div className="flex justify-center mb-10">
           <div className="px-6 py-2 bg-[#111] border border-white/10 rounded-full shadow-lg">
             <h1 className="text-xl font-medium text-white flex items-center">
-              <span className="mr-2">•</span> Our Chapters
+              <span aria-hidden="true" className="mr-2">•</span> Our Chapters
             </h1>
           </div>
         </div>
@@ -31,7 +31,7 @@ export default function Chapters() {
             {chapters.map((chapter) => (
               <div key={chapter.number}>
                 <div className="flex items-baseline">
-                  <span className="text-2xl text-gray-500 mr-4">{chapter.number}.</span>
+                  <span className="text-2xl text-gray-400 mr-4">{chapter.number}.</span>
                   <span className="text-4xl font-light text-white">{chapter.name}</span>
                 </div>
                 <p className="mt-3 text-gray-400">
@@ -51,7 +51,7 @@ export default function Chapters() {
             ))}
 
             <div className="border-t border-white/10 pt-6">
-              <p className="text-2xl font-light text-gray-500">More cities next</p>
+              <p className="text-2xl font-light text-gray-400">More cities next</p>
               <p className="mt-2 text-gray-400 text-sm">
                 We open a new chapter once the one before it can run on its own. Want to start
                 one in your city?{" "}

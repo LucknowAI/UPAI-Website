@@ -46,7 +46,7 @@ export default function ResourcesSection() {
         {/* Main Heading */}
         <div className="text-center mb-16">
           <h2 className="text-5xl md:text-6xl font-light mb-6">
-            <span className="text-gray-500">Your Gateway to</span>{" "}
+            <span className="text-gray-400">Your Gateway to</span>{" "}
             <span className="text-white">Valuable Assets</span>
           </h2>
         </div>
