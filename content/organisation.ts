@@ -6,11 +6,7 @@ export const organisation = {
   legalName: "UPAI Labs Foundation",
   type: "Section 8 not-for-profit company",
   cin: "U88900UP2025NPL220015",
-  registeredOffice: [
-    "KHA 23, Gaurbheeth Faizullaganj",
-    "Triveni Nagar, Lucknow",
-    "Uttar Pradesh 226020, India",
-  ],
+  registeredOffice: ["Triveni Nagar, Lucknow", "Uttar Pradesh, India"],
   email: "hello@upailabs.org",
   phone: "",
   grievanceContact: "",
