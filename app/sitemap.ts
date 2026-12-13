@@ -6,11 +6,12 @@ const BASE = "https://upailabs.org";
 // page or the content file behind it; a date that moves on every deploy is worse
 // than none, because search engines stop trusting it.
 const PAGES: Record<string, string> = {
-  "": "2026-12-13",
+  "": "2026-12-14",
   "/about": "2026-12-13",
   "/what-we-do": "2026-12-13",
   "/events": "2026-12-13",
   "/partner": "2026-12-13",
+  "/join": "2026-12-14",
   "/support": "2026-12-13",
   "/governance": "2026-12-13",
   "/research": "2026-12-13",

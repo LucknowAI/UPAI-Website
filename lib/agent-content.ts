@@ -8,6 +8,7 @@ import { directors } from "@/content/people";
 import { partnerCommunities, organisations as partnerOrgs } from "@/content/partners";
 import { notes as supportNotes, outcomes as supportOutcomes, support, uses as supportUses } from "@/content/support";
 import { PARTNER_CONTACT, partnerSteps, partnerWays } from "@/content/partner";
+import { joinWings, otherWays } from "@/content/join";
 import { documentsOnRequest, incorporated, legalForm, registrations } from "@/content/governance";
 import faqs from "@/Data/faqdata.json";
 import {
@@ -33,6 +34,7 @@ export const MARKDOWN_PAGES = {
   "/what-we-do": { md: "/what-we-do.md", title: "What we do", about: "the two wings of the Lucknow chapter and what each runs" },
   "/events": { md: "/events.md", title: "Events", about: "upcoming and past events" },
   "/partner": { md: "/partner.md", title: "Partner with us", about: "how colleges, companies and communities work with us" },
+  "/join": { md: "/join.md", title: "Join us", about: "where to join and follow each wing, and other ways to take part" },
   "/projects": { md: "/projects.md", title: "Projects", about: "open-source projects" },
   "/faqs": { md: "/faqs.md", title: "FAQs", about: "common questions" },
   "/support": { md: "/support.md", title: "Support us", about: "what gifts make possible and how to give" },
@@ -210,6 +212,30 @@ export function pageMarkdown(path: PagePath): string {
         "## Organisations that have supported our events",
         "",
         partnerOrgs.map((p) => `- ${p.href ? `[${p.name}](${p.href})` : p.name}`).join("\n"),
+        "",
+      ].join("\n");
+    case "/join":
+      return [
+        "# Join us",
+        "",
+        `The ${chapter.name} has two wings. New to AI: start with AI Community Lucknow. Already building, or want to do research: start with Lucknow AI Labs. Joining either is free.`,
+        "",
+        ...joinWings.flatMap((w) => {
+          const c = communities.find((x) => x.name === w.community);
+          return [
+            `## ${w.community}${c ? ` (${c.wing.toLowerCase()})` : ""}`,
+            "",
+            `${w.audience}${c ? ` ${c.members} members on Commudle (as of ${membersAsOf}).` : ""}`,
+            "",
+            `Start here: [${w.primary.label}](${w.primary.href})`,
+            "",
+            w.groups.map((g) => `- ${g.name}: ${g.links.map((l) => `[${l.label}](${l.href})`).join(", ")}`).join("\n"),
+            "",
+          ];
+        }),
+        "## Other ways to take part",
+        "",
+        otherWays.map((o) => `- ${o.title}: ${o.text} [${o.link.label}](${o.link.href.startsWith("/") ? BASE + o.link.href : o.link.href})`).join("\n"),
         "",
       ].join("\n");
     case "/support":

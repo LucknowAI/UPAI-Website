@@ -11,7 +11,7 @@ export const MCP_SERVER = {
     "Read-only information about UPAI Labs Foundation, a not-for-profit in Lucknow, India, and its communities AI Community Lucknow and Lucknow AI Labs: organisation details, events, open-source projects, FAQs and page text.",
 } as const;
 
-export const PAGE_PATHS = ["/", "/about", "/what-we-do", "/events", "/partner", "/projects", "/faqs", "/support", "/governance", "/contact_us"] as const;
+export const PAGE_PATHS = ["/", "/about", "/what-we-do", "/events", "/partner", "/join", "/projects", "/faqs", "/support", "/governance", "/contact_us"] as const;
 
 export const AGENT_TOOLS = [
   {

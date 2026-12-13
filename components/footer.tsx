@@ -19,6 +19,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Get involved",
     links: [
+      { label: "Join us", href: "/join" },
       { label: "Support us", href: "/support" },
       { label: "Partner with us", href: "/partner" },
       { label: "AI Community Lucknow", href: "https://aicommunity.lucknow.dev/", tone: "community" },
@@ -37,13 +38,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   },
 ]
 
-const SOCIAL = [
-  { label: "GitHub", href: "https://github.com/LucknowAI" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/lucknow-ai-labs/" },
-  { label: "X", href: "https://x.com/AILucknow" },
-  { label: "Discord", href: "https://discord.com/invite/QKw67PDZUm" },
-  { label: "YouTube", href: "https://www.youtube.com/@lucknowailabs/videos" },
-]
 
 const POLICY_LINKS = [
   { href: "/privacy", label: "Privacy" },
@@ -104,15 +98,9 @@ export default function Footer() {
               A Section 8 not-for-profit building AI and technology talent, open source and research in Uttar
               Pradesh.
             </p>
-            <ul className="flex flex-wrap gap-x-3.5 gap-y-2 text-sm">
-              {SOCIAL.map((s) => (
-                <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-community">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <Link href="/join" className="self-start text-sm underline underline-offset-4 hover:text-community">
+              Follow and join our communities
+            </Link>
           </div>
 
           {COLUMNS.map((column) => (
