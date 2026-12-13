@@ -1,33 +1,63 @@
-// Organisation details for search engines (schema.org JSON-LD).
+import { organisation } from "@/content/organisation";
+
+const BASE = "https://upailabs.org";
+
+// Organisation details for search engines and AI tools (schema.org JSON-LD).
+// Legal details come from content/organisation.ts so they stay in one place.
 export default function StructuredData() {
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "NGO",
-    name: "UPAI Labs Foundation",
-    alternateName: ["UPAI Labs", "Uttar Pradesh AI Labs"],
-    url: "https://upailabs.org",
-    description:
-      "A Section 8 not-for-profit company building AI talent, open source and research in Uttar Pradesh, starting with Lucknow AI Labs.",
-    foundingDate: "2025-03-29",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Lucknow",
-      addressRegion: "Uttar Pradesh",
-      addressCountry: "IN",
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "general enquiries",
-      email: "hello@upailabs.org",
-    },
-    areaServed: { "@type": "State", name: "Uttar Pradesh" },
-    sameAs: [
-      "https://lucknowai.github.io",
-      "https://github.com/LucknowAI",
-      "https://www.linkedin.com/company/lucknow-ai-labs/",
-      "https://x.com/AILucknow",
-      "https://www.youtube.com/@lucknowailabs",
-      "https://www.commudle.com/communities/upai-labs",
+    "@graph": [
+      {
+        "@type": "NGO",
+        "@id": `${BASE}/#organization`,
+        name: organisation.legalName,
+        legalName: organisation.legalName,
+        alternateName: ["UPAI Labs", "Uttar Pradesh AI Labs"],
+        url: BASE,
+        logo: `${BASE}/logo.svg`,
+        image: `${BASE}/team.jpg`,
+        description:
+          "A Section 8 not-for-profit company building AI talent, open source and research in Uttar Pradesh. It runs AI Community Lucknow and Lucknow AI Labs.",
+        foundingDate: "2025-03-29",
+        ...(organisation.cin && {
+          identifier: { "@type": "PropertyValue", propertyID: "CIN", value: organisation.cin },
+        }),
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Triveni Nagar",
+          addressLocality: "Lucknow",
+          addressRegion: "Uttar Pradesh",
+          addressCountry: "IN",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "general enquiries",
+          email: organisation.email,
+          ...(organisation.phone && { telephone: organisation.phone }),
+        },
+        areaServed: { "@type": "State", name: "Uttar Pradesh" },
+        subOrganization: [
+          { "@type": "Organization", name: "AI Community Lucknow", url: "https://aicommunity.lucknow.dev/" },
+          { "@type": "Organization", name: "Lucknow AI Labs", url: "https://lucknowai.github.io/" },
+        ],
+        sameAs: [
+          "https://lucknowai.github.io",
+          "https://github.com/LucknowAI",
+          "https://www.linkedin.com/company/lucknow-ai-labs/",
+          "https://x.com/AILucknow",
+          "https://www.youtube.com/@lucknowailabs",
+          "https://www.commudle.com/communities/upai-labs",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${BASE}/#website`,
+        url: BASE,
+        name: "UPAI Labs",
+        inLanguage: "en-IN",
+        publisher: { "@id": `${BASE}/#organization` },
+      },
     ],
   };
 

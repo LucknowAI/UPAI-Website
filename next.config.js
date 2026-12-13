@@ -14,6 +14,10 @@ const nextConfig = {
           { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
         ],
       },
+      {
+        source: '/favicon.ico',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }],
+      },
     ];
   },
   output: 'standalone',
@@ -26,6 +30,11 @@ const nextConfig = {
     ];
   },
   images: {
+    // AVIF first: the hero photo is the largest thing on the home page.
+    formats: ['image/avif', 'image/webp'],
+    // Resized images were cached for 60 seconds, so every visit re-checked them.
+    // Photos and logos change rarely; 30 days.
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn-images-1.medium.com' },
       { protocol: 'https', hostname: 'images.unsplash.com' },

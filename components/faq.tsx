@@ -21,7 +21,9 @@ export default function FAQs() {
           <AccordionTrigger className="py-5 text-left text-base md:text-lg font-semibold text-white hover:no-underline">
             {item.question}
           </AccordionTrigger>
-          <AccordionContent className="space-y-3 text-base leading-relaxed text-gray-300">
+          {/* forceMount keeps every answer in the HTML (hidden until opened),
+              so search engines and AI tools can read them. */}
+          <AccordionContent forceMount className="space-y-3 text-base leading-relaxed text-gray-300">
             {(Array.isArray(item.answer) ? item.answer : [item.answer]).map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
