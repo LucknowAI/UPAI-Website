@@ -5,7 +5,7 @@ import type { HexTone } from "@/components/ui/hex";
 // While it is empty, the page asks people to write in instead.
 // monthlyUrl: the monthly patrons page.
 export const support = {
-  donationButtonId: "",
+  donationButtonId: "pl_UBg8ufLba0hJo4",
   monthlyUrl: "https://patrons.upailabs.org",
 };
 
