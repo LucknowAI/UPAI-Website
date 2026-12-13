@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ShippingPolicyPage() {
   return (
-    <LegalPage title="Shipping and delivery" updated="5 December 2026">
+    <LegalPage title="Shipping and delivery" updated="14 December 2026">
       <p>UPAI Labs Foundation does not sell or ship physical goods.</p>
 
       <Section title="Donations">
@@ -20,7 +20,10 @@ export default function ShippingPolicyPage() {
       </Section>
 
       <Section title="Events">
-        <p>Our events are free. You register for them on Commudle, and nothing is shipped.</p>
+        <p>
+          Most of our events are free. You register on Commudle, tickets for in-person events come by
+          email, and nothing is shipped.
+        </p>
       </Section>
 
       <Section title="Questions">

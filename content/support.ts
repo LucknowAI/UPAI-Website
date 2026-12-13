@@ -13,8 +13,8 @@ export const support = {
 export const outcomes: { tone: HexTone; title: string; text: string }[] = [
   {
     tone: "community",
-    title: "Free events and workshops",
-    text: "Awareness sessions, workshops, study jams and hackathons on AI and technology, run by AI Community Lucknow and open to anyone.",
+    title: "Events open to everyone",
+    text: "Awareness sessions, workshops, study jams and hackathons on AI and technology. Almost all are free; bigger in-person events may have a ticket when sponsors don't cover the costs.",
   },
   {
     tone: "labs",
@@ -29,7 +29,7 @@ export const outcomes: { tone: HexTone; title: string; text: string }[] = [
 ];
 
 export const uses = [
-  "Venues, food and speaker travel for free events",
+  "Venues, food and speaker travel, so most events stay free",
   "Cloud, compute and data for projects and research",
   "Stipends for interns",
   "Outreach and running the events calendar",
