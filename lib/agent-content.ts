@@ -256,7 +256,9 @@ export function pageMarkdown(path: PagePath): string {
         "",
         supportNotes.map((n) => `- ${n.title}: ${n.text}`).join("\n"),
         "",
-        support.donationButtonId
+        support.donationUrl
+          ? `To give once: ${support.donationUrl}`
+          : support.donationButtonId
           ? `To give once, use the form at ${BASE}/support.`
           : `To give, write to ${organisation.email}; the giving form at ${BASE}/support is being set up.`,
         ...(support.monthlyUrl ? [`To give every month: ${support.monthlyUrl}`] : []),
