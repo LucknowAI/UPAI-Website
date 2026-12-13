@@ -13,6 +13,7 @@ const navItems = [
   { name: "Research", href: "/research" },
   { name: "Projects", href: "/projects" },
   { name: "FAQs", href: "/faqs" },
+  { name: "Contact", href: "/contact_us" },
 ]
 
 export default function Navbar() {
@@ -62,7 +63,7 @@ export default function Navbar() {
             </Link>
           ))}
           <Button asChild variant="default" size="sm">
-            <Link href="/contact_us">Contact Us</Link>
+            <Link href="/support">Support us</Link>
           </Button>
         </nav>
 
@@ -96,8 +97,8 @@ export default function Navbar() {
             ))}
             <div className="pt-4">
               <Button asChild variant="default" size="sm" className="w-full">
-                <Link href="/contact_us" onClick={() => setMobileMenuOpen(false)}>
-                  Contact Us
+                <Link href="/support" onClick={() => setMobileMenuOpen(false)}>
+                  Support us
                 </Link>
               </Button>
             </div>

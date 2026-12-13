@@ -79,6 +79,11 @@ export default function Footer() {
                   FAQs
                 </Link>
               </li>
+              <li>
+                <Link href="/support" className="text-muted-foreground hover:text-secondary transition-colors">
+                  Support us
+                </Link>
+              </li>
             </ul>
           </div>
 
