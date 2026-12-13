@@ -33,7 +33,7 @@ export default function HeroSection() {
             lang="hi"
             className="self-start rounded-full border border-[#333] bg-[#0d0d0d] px-[18px] py-[7px] text-lg text-white/90"
           >
-            नमस्ते, एआई उत्तर प्रदेश
+            नमस्ते, सुस्वागतम्
           </p>
           <h1 className="text-6xl font-extrabold leading-[0.95] tracking-[-0.03em] text-white sm:text-7xl md:text-8xl xl:text-[104px]">
             UPAI Labs
