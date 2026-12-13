@@ -15,7 +15,7 @@ export const revalidate = 43200;
 export const metadata: Metadata = {
   title: "Support us | UPAI Labs",
   description:
-    "Support UPAI Labs Foundation, a Section 8 not-for-profit that runs free AI events, open-source projects, research and mentorship in Uttar Pradesh.",
+    "Support UPAI Labs Foundation, a Section 8 not-for-profit that runs free AI and technology events, open-source projects, AI research and mentorship in Uttar Pradesh.",
   alternates: { canonical: "/support" },
 };
 
@@ -47,7 +47,7 @@ export default function SupportPage() {
     {
       tone: "community",
       title: "Free events and workshops",
-      text: "Awareness sessions, workshops, study jams and hackathons run by AI Community Lucknow, open to anyone.",
+      text: "Awareness sessions, workshops, study jams and hackathons on AI and technology, run by AI Community Lucknow and open to anyone.",
       proof: `${events} events since November 2023`,
     },
     {
@@ -58,9 +58,9 @@ export default function SupportPage() {
     },
     {
       tone: "both",
-      title: "Mentorship and first jobs in AI",
+      title: "Mentorship and first jobs in AI and technology",
       text: "Mentorship for students and early-career engineers, and paid internships on our own projects.",
-      proof: "Across both communities",
+      proof: "Across both wings",
     },
   ];
 
@@ -81,7 +81,7 @@ export default function SupportPage() {
             <p className="mt-6 text-lg leading-relaxed text-white/75 md:text-xl">
               {organisation.legalName} is a Section 8 not-for-profit in Lucknow. Your support keeps
               our community events free and helps students and early-career engineers in Uttar
-              Pradesh learn, build and do research in AI.
+              Pradesh learn and build in AI and technology, and do AI research.
             </p>
           </header>
 
@@ -167,19 +167,6 @@ export default function SupportPage() {
               </div>
 
               <div>
-                <h3 className="text-xl font-bold text-white">Sponsor an event or programme</h3>
-                <p className="mt-3 leading-relaxed text-white/75">
-                  Companies can sponsor a community event, a hackathon or a programme. We send you a
-                  letter of acknowledgement, and you pay by bank transfer.
-                </p>
-                <p className="mt-4">
-                  <Link href="/contact_us?topic=partnership" className={linkClass}>
-                    Talk to us about sponsorship
-                  </Link>
-                </p>
-              </div>
-
-              <div>
                 <h3 className="text-xl font-bold text-white">Time and resources</h3>
                 <p className="mt-3 leading-relaxed text-white/75">
                   A venue for an event, cloud credits, equipment for workshops, or your time as a
@@ -192,6 +179,12 @@ export default function SupportPage() {
                 </p>
               </div>
             </div>
+            <p className="mt-10 text-white/75">
+              A company sponsoring an event or a programme?{" "}
+              <Link href="/partner" className={linkClass}>
+                See Partner with us
+              </Link>
+            </p>
           </section>
 
           <section aria-labelledby="grants" className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 md:p-10">
@@ -205,9 +198,9 @@ export default function SupportPage() {
               <a href={`mailto:${organisation.email}`} className={linkClass}>
                 {organisation.email}
               </a>
-              , or read{" "}
-              <Link href="/about#governance" className={linkClass}>
-                our registration details
+              , or read about our{" "}
+              <Link href="/governance" className={linkClass}>
+                governance and transparency
               </Link>
               .
             </p>
