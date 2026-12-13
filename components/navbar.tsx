@@ -1,13 +1,15 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Menu, X, Zap } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
+import { UpaiWordmark } from "@/components/ui/upai-logo"
 
-// Four links and one button. Research and Projects are reached from What we do
+// Five links and one button. Research and Projects are reached from What we do
 // and the footer; FAQs and Contact live in the footer.
 const navItems = [
+  { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "What we do", href: "/what-we-do" },
   { name: "Events", href: "/events" },
@@ -44,9 +46,8 @@ export default function Navbar() {
       )}
     >
       <div className="container flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <Zap className="h-6 w-6 text-community" aria-hidden="true" />
-          <span className="font-display text-xl font-bold">UPAI Labs</span>
+        <Link href="/" aria-label="UPAI Labs Foundation, home" className="flex items-center text-white">
+          <UpaiWordmark className="h-7 w-[108px]" />
         </Link>
 
         {/* Desktop Navigation */}
