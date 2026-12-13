@@ -30,7 +30,7 @@ const policies = [
   { label: "Shipping", href: "/shipping-policy" },
 ];
 
-const link = "text-white underline underline-offset-4 hover:text-community";
+const link = "text-labs-light underline underline-offset-4 hover:text-white";
 
 export default function GovernancePage() {
   return (

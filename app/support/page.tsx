@@ -26,7 +26,7 @@ const assurances = [
   "Indian citizens only for now, and not tax-deductible yet: our 80G approval is pending",
 ];
 
-const linkClass = "text-white underline underline-offset-4 hover:text-community";
+const linkClass = "text-labs-light underline underline-offset-4 hover:text-white";
 
 export default function SupportPage() {
   const events = pastEvents().length;

@@ -111,11 +111,11 @@ export default function EventsSection({ variant = "home" }: { variant?: "home" |
           ) : (
             <p className="text-white/65">
               New events are announced on Commudle by{" "}
-              <a href="https://www.commudle.com/communities/tfug-lucknow/events" target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 hover:text-community">
+              <a href="https://www.commudle.com/communities/tfug-lucknow/events" target="_blank" rel="noopener noreferrer" className="text-labs-light underline underline-offset-4 hover:text-white">
                 AI Community Lucknow
               </a>{" "}
               and{" "}
-              <a href="https://www.commudle.com/communities/upai-labs/events" target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 hover:text-labs-light">
+              <a href="https://www.commudle.com/communities/upai-labs/events" target="_blank" rel="noopener noreferrer" className="text-labs-light underline underline-offset-4 hover:text-white">
                 Lucknow AI Labs
               </a>
               .
@@ -139,7 +139,7 @@ export default function EventsSection({ variant = "home" }: { variant?: "home" |
               ))}
             </ul>
             <div className="mt-6">
-              <Link href="/events" className="text-white underline underline-offset-4 hover:text-community">
+              <Link href="/events" className="text-labs-light underline underline-offset-4 hover:text-white">
                 See all {past.length} events
               </Link>
             </div>

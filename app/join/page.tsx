@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/join" },
 };
 
-const link = "text-white underline underline-offset-4 hover:text-community";
+const link = "text-labs-light underline underline-offset-4 hover:text-white";
 
 const WING_STYLE = {
   community: { top: "border-t-community", label: "text-community", button: "bg-community text-black hover:bg-white" },
@@ -49,7 +49,7 @@ function WingCard({ wing }: { wing: JoinWing }) {
       </h2>
       <p className="text-[17px] leading-relaxed text-white/85">{wing.audience}</p>
       <p className="text-[15px] text-white/65">
-        <b className="font-display text-xl text-white">{community.members}</b> members on Commudle, {membersAsOf}
+        <b className={`font-display text-xl ${style.label}`}>{community.members}</b> members on Commudle, {membersAsOf}
       </p>
       <External
         item={wing.primary}

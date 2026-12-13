@@ -107,7 +107,7 @@ export default function WhatWeDoPage() {
               </dl>
               <p className="mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-[15px]">
                 <span className="text-white/65">
-                  <b className="font-display text-xl text-white">{community.members}</b> members on Commudle
+                  <b className="font-display text-xl text-community">{community.members}</b> members on Commudle
                 </span>
                 <OutLink href={community.href} label={community.site} className="text-community" />
                 <OutLink href="https://www.commudle.com/communities/tfug-lucknow/events" label="Its events on Commudle" className="text-community" />
@@ -141,7 +141,7 @@ export default function WhatWeDoPage() {
             </ul>
             <p className="mt-7 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-[15px]">
               <span className="text-white/65">
-                <b className="font-display text-xl text-white">{labs.members}</b> members on Commudle
+                <b className="font-display text-xl text-labs-light">{labs.members}</b> members on Commudle
               </span>
               <span className="text-white/65">
                 <b className="font-display text-xl text-white">{projects.length}</b> open-source projects
@@ -169,7 +169,7 @@ export default function WhatWeDoPage() {
           id="reach-title"
           heading="Help this work reach more cities in Uttar Pradesh"
           actions={[
-            { label: "Support our work", href: "/support", style: "primary" },
+            { label: "Support our work", href: "/support", style: "gold" },
             { label: "Bring it to your campus", href: "/partner", style: "outline" },
           ]}
         />

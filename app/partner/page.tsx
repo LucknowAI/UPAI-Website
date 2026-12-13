@@ -136,7 +136,8 @@ export default function PartnerPage() {
         <CtaSection
           id="idea-title"
           heading="Have an idea? Tell us about it."
-          actions={[{ label: "Start a conversation", href: CONVERSATION, style: "primary" }]}
+          subline="A campus session, a hackathon or a research problem: write to us and we will plan it together."
+          actions={[{ label: "Start a conversation", href: CONVERSATION, style: "gold" }]}
         />
       </main>
       <Footer />

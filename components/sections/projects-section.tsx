@@ -13,7 +13,7 @@ export default function ProjectsSection() {
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white">Built in the open</h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/75">
             Everything our community builds is open source on{" "}
-            <a href="https://github.com/LucknowAI" className="text-white underline underline-offset-4 hover:text-labs-light">
+            <a href="https://github.com/LucknowAI" className="text-labs-light underline underline-offset-4 hover:text-white">
               GitHub
             </a>
             . Pick a project, read its README and open an issue or a pull request.
