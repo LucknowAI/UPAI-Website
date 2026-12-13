@@ -6,13 +6,3 @@ export const support = {
   donationButtonId: "",
   monthlyUrl: "",
 };
-
-// What money pays for. Figures are the Foundation's own estimates.
-export const costs = [
-  {
-    amount: "₹2 lakh a month",
-    what: "Our running cost: paid interns and developers, outreach, and the events calendar.",
-  },
-  { amount: "₹50,000 to ₹55,000", what: "One community event." },
-  { amount: "₹10 to 12 lakh", what: "One large flagship event." },
-];
