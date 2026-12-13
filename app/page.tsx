@@ -39,7 +39,7 @@ export default function Home() {
           actions={[
             { label: "Support our work", href: "/support", style: "primary" },
             { label: "Partner with us", href: "/partner", style: "outline" },
-            { label: "Join the community", href: "https://aicommunity.lucknow.dev/", style: "community" },
+            { label: "Join the community", href: "/join", style: "community" },
           ]}
         />
       </main>

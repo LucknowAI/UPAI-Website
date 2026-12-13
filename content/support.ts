@@ -1,3 +1,5 @@
+import type { HexTone } from "@/components/ui/hex";
+
 // Settings for /support.
 // donationButtonId: the Razorpay Payment Button ID (starts with "pl_") for one-time gifts.
 // monthlyUrl: the monthly patrons page, once it is live on patrons.upailabs.org.
@@ -6,3 +8,49 @@ export const support = {
   donationButtonId: "",
   monthlyUrl: "",
 };
+
+// What gifts make possible, shown on /support and in /support.md. The page adds a line of proof to each.
+export const outcomes: { tone: HexTone; title: string; text: string }[] = [
+  {
+    tone: "community",
+    title: "Free events and workshops",
+    text: "Awareness sessions, workshops, study jams and hackathons on AI and technology, run by AI Community Lucknow and open to anyone.",
+  },
+  {
+    tone: "labs",
+    title: "Open source and research",
+    text: "Paper reading sessions, open-source projects and the Awadhi language work at Lucknow AI Labs.",
+  },
+  {
+    tone: "both",
+    title: "Mentorship and first jobs in AI and technology",
+    text: "Mentorship for students and early-career engineers, and paid internships on our own projects.",
+  },
+];
+
+export const uses = [
+  "Venues, food and speaker travel for free events",
+  "Cloud, compute and data for projects and research",
+  "Stipends for interns",
+  "Outreach and running the events calendar",
+];
+
+// Shown on /support before people give.
+export const notes = [
+  {
+    title: "Indian citizens only",
+    text: "We are not registered under the Foreign Contribution (Regulation) Act, so we can't accept money from foreign nationals, OCI or PIO card holders, or foreign accounts. Indian citizens living abroad can give from their own savings through Indian banking channels.",
+  },
+  {
+    title: "Not tax-deductible yet",
+    text: "Our 80G approval is pending. Until it comes through, gifts don't qualify for a tax deduction. We will update this page when it does.",
+  },
+  {
+    title: "Private by default",
+    text: "We never publish amounts or contact details. We thank you by name only if you ask us to.",
+  },
+  {
+    title: "Receipts",
+    text: "We email you a receipt for every gift.",
+  },
+];

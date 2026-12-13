@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import Tilt from "@/components/ui/tilt";
 import { HEX_CLIP } from "@/components/ui/hex";
 
@@ -57,16 +56,10 @@ export default function HeroSection() {
             </Link>
           </div>
           <p className="text-sm text-white/65">
-            Want to come to an event?{" "}
-            <a
-              href="https://aicommunity.lucknow.dev/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-0.5 text-community underline underline-offset-4 hover:text-white"
-            >
-              Join AI Community Lucknow
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            Want to come to an event or build with us?{" "}
+            <Link href="/join" className="text-community underline underline-offset-4 hover:text-white">
+              Join our communities
+            </Link>
           </p>
         </div>
 

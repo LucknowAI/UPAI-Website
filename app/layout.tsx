@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import localFont from "next/font/local"
 import "./globals.css"
+import WebMCP from "@/components/webmcp"
 
 // Fonts are self-hosted, the same files the Lucknow AI Labs site uses:
 // Inter for text and Plus Jakarta Sans for headings (both SIL Open Font
@@ -68,6 +69,7 @@ export default function RootLayout({
     <html lang="en-IN" className="dark">
       <body className={`${inter.variable} ${interExt.variable} ${jakarta.variable} font-sans min-h-screen bg-black text-white`}>
         {children}
+        <WebMCP />
       </body>
     </html>
   )

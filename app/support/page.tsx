@@ -3,8 +3,8 @@ import { Metadata } from "next";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import RazorpayButton from "@/components/razorpay-button";
-import { HexMark, type HexTone } from "@/components/ui/hex";
-import { support } from "@/content/support";
+import { HexMark } from "@/components/ui/hex";
+import { notes, support, outcomes as supportOutcomes, uses } from "@/content/support";
 import { organisation } from "@/content/organisation";
 import { projects } from "@/content/projects";
 import { pastEvents } from "@/lib/events";
@@ -21,55 +21,15 @@ export const metadata: Metadata = {
 
 const linkClass = "text-white underline underline-offset-4 hover:text-community";
 
-const notes = [
-  {
-    title: "Indian citizens only",
-    text: "We are not registered under the Foreign Contribution (Regulation) Act, so we can't accept money from foreign nationals, OCI or PIO card holders, or foreign accounts. Indian citizens living abroad can give from their own savings through Indian banking channels.",
-  },
-  {
-    title: "Not tax-deductible yet",
-    text: "Our 80G approval is pending. Until it comes through, gifts don't qualify for a tax deduction. We will update this page when it does.",
-  },
-  {
-    title: "Private by default",
-    text: "We never publish amounts or contact details. We thank you by name only if you ask us to.",
-  },
-  {
-    title: "Receipts",
-    text: "We email you a receipt for every gift.",
-  },
-];
-
 export default function SupportPage() {
   const events = pastEvents().length;
 
-  const outcomes: { tone: HexTone; title: string; text: string; proof: string }[] = [
-    {
-      tone: "community",
-      title: "Free events and workshops",
-      text: "Awareness sessions, workshops, study jams and hackathons on AI and technology, run by AI Community Lucknow and open to anyone.",
-      proof: `${events} events since November 2023`,
-    },
-    {
-      tone: "labs",
-      title: "Open source and research",
-      text: "Paper reading sessions, open-source projects and the Awadhi language work at Lucknow AI Labs.",
-      proof: `${projects.length} open-source projects so far`,
-    },
-    {
-      tone: "both",
-      title: "Mentorship and first jobs in AI and technology",
-      text: "Mentorship for students and early-career engineers, and paid internships on our own projects.",
-      proof: "Across both wings",
-    },
-  ];
-
-  const uses = [
-    "Venues, food and speaker travel for free events",
-    "Cloud, compute and data for projects and research",
-    "Stipends for interns",
-    "Outreach and running the events calendar",
-  ];
+  const proof: Record<string, string> = {
+    community: `${events} events since November 2023`,
+    labs: `${projects.length} open-source projects so far`,
+    both: "Across both wings",
+  };
+  const outcomes = supportOutcomes.map((item) => ({ ...item, proof: proof[item.tone] }));
 
   return (
     <div className="flex flex-col min-h-screen bg-black">

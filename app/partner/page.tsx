@@ -4,9 +4,10 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import CtaSection from "@/components/sections/cta-section";
 import LogoTile from "@/components/ui/logo-tile";
-import { HEX_CLIP, HexMark, type HexTone } from "@/components/ui/hex";
+import { HEX_CLIP, HexMark } from "@/components/ui/hex";
 import { organisations, partnerCommunities } from "@/content/partners";
 import { organisation } from "@/content/organisation";
+import { PARTNER_CONTACT as CONVERSATION, partnerSteps as steps, partnerWays as ways } from "@/content/partner";
 
 export const metadata: Metadata = {
   title: "Partner with us | UPAI Labs",
@@ -14,37 +15,6 @@ export const metadata: Metadata = {
     "Work with UPAI Labs: host a session on your campus, co-run an event or hackathon, sponsor a programme, collaborate on research, or start a chapter in your city in Uttar Pradesh.",
   alternates: { canonical: "/partner" },
 };
-
-const CONVERSATION = "/contact_us?topic=partnership";
-
-const ways: { tone: HexTone; title: string; text: string }[] = [
-  {
-    tone: "community",
-    title: "Host a session on your campus",
-    text: "Workshops, study jams and awareness sessions on AI and technology for your students, run by AI Community Lucknow.",
-  },
-  {
-    tone: "partner",
-    title: "Co-run an event or hackathon",
-    text: "Bring your community or your company's people, and we plan it together, as we do with GDG Lucknow and CIC Lucknow.",
-  },
-  {
-    tone: "foundation",
-    title: "Sponsor an event or programme",
-    text: "Sponsor a community event, a hackathon or a programme. We send a letter of acknowledgement, and you pay by bank transfer.",
-  },
-  {
-    tone: "labs",
-    title: "Collaborate on research",
-    text: "Work with Lucknow AI Labs on Indian languages and applied AI problems in Uttar Pradesh.",
-  },
-];
-
-const steps = [
-  { lead: "Write to us", rest: " with your idea and the dates you have in mind." },
-  { lead: "We plan it together", rest: ": the format, the speakers and who does what." },
-  { lead: "We run it", rest: " and list it on our events page." },
-];
 
 export default function PartnerPage() {
   return (

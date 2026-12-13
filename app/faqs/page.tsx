@@ -2,6 +2,21 @@ import Navbar from "@/components/navbar";
 import FAQs from "@/components/faq";
 import Footer from "@/components/footer";
 import { Metadata } from "next";
+import faqs from "@/Data/faqdata.json";
+
+// The same questions as schema.org FAQPage, for search engines and AI tools.
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: (Array.isArray(item.answer) ? item.answer : [item.answer]).join("\n\n"),
+    },
+  })),
+};
 
 export const metadata: Metadata = {
   title: "FAQs | UPAI Labs",
@@ -13,6 +28,10 @@ export const metadata: Metadata = {
 export default function FAQsPage() {
   return (
     <div className="flex flex-col min-h-screen bg-black">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <Navbar />
       <main className="flex-1 pt-20">
         <div className="space-y-12 md:space-y-16 pb-16">
