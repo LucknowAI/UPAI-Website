@@ -44,6 +44,22 @@ export default function SupportPage() {
               helps students and early-career engineers in Uttar Pradesh learn and build in AI and
               technology, and do AI research.
             </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {support.monthlyUrl && (
+                <a
+                  href={support.monthlyUrl}
+                  className="inline-flex min-h-12 items-center rounded-full bg-white px-6 py-3 font-semibold text-black hover:bg-community"
+                >
+                  Become a monthly patron
+                </a>
+              )}
+              <a
+                href="#give"
+                className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 py-3 font-semibold text-white hover:border-community hover:text-community"
+              >
+                Give once
+              </a>
+            </div>
           </header>
 
           <section aria-labelledby="possible">
@@ -84,7 +100,7 @@ export default function SupportPage() {
             </ul>
           </section>
 
-          <section aria-labelledby="ways">
+          <section id="give" aria-labelledby="ways" className="scroll-mt-28">
             <h2 id="ways" className="text-3xl font-bold tracking-tight text-white md:text-4xl">
               Ways to give
             </h2>
