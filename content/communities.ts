@@ -1,13 +1,24 @@
-// The two communities UPAI Labs Foundation runs in Lucknow.
-// Member counts come from each community's Commudle page.
+// Every UPAI Labs chapter is a city with two wings: a community wing that
+// brings people into AI and technology, and a research and development wing
+// where they build. Lucknow is chapter 1. A new city adds its own two wings,
+// named AI Community [City] and [City] AI Labs.
+// Member counts come from each wing's Commudle page.
 export const membersAsOf = "December 2026";
+
+export const chapter = {
+  name: "Lucknow chapter",
+  since: "Chapter 1, since November 2023",
+};
 
 export type Community = {
   name: string;
   tone: "community" | "labs";
-  role: string;
+  wing: string;
+  // One line for the home page.
+  short: string;
+  // The longer description on What we do.
   summary: string;
-  activities: { title: string; text: string }[];
+  activities: { title: string; text: string; link?: { label: string; href: string } }[];
   members: string;
   href: string;
   site: string;
@@ -17,9 +28,10 @@ export const communities: Community[] = [
   {
     name: "AI Community Lucknow",
     tone: "community",
-    role: "The open community",
+    wing: "Community wing",
+    short: "Awareness sessions, workshops, study jams and hackathons on AI and technology, open to anyone.",
     summary:
-      "Where most people meet us first. Formerly TFUG Lucknow, it is open to anyone curious about AI.",
+      "The community wing of our Lucknow chapter. Formerly TFUG Lucknow, it now runs sessions on AI, cloud, Android and open source for anyone curious about technology, and it is where most people meet us first.",
     activities: [
       {
         title: "Awareness sessions and meetups",
@@ -41,16 +53,20 @@ export const communities: Community[] = [
   {
     name: "Lucknow AI Labs",
     tone: "labs",
-    role: "Where members build",
-    summary: "The deep-tech side: research, open-source projects and mentorship.",
+    wing: "Research and development wing",
+    short: "AI research, open-source projects and mentorship.",
+    summary:
+      "The research and development wing of our Lucknow chapter: research, open-source projects and mentorship. Its first meetup was in November 2023.",
     activities: [
       {
         title: "Paper reading and research",
         text: "Regular sessions on recent machine learning papers, and our own research towards a first publication.",
+        link: { label: "Our research", href: "/research" },
       },
       {
         title: "Open source",
         text: "Community-built projects such as NAWAB AI, Loki LLM and Lucknow Tech Events, open to contributors.",
+        link: { label: "Our projects", href: "/projects" },
       },
       {
         title: "Indian languages",

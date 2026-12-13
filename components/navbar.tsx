@@ -5,13 +5,13 @@ import { Menu, X, Zap } from "lucide-react"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
 
+// Four links and one button. Research and Projects are reached from What we do
+// and the footer; FAQs and Contact live in the footer.
 const navItems = [
   { name: "About", href: "/about" },
+  { name: "What we do", href: "/what-we-do" },
   { name: "Events", href: "/events" },
-  { name: "Research", href: "/research" },
-  { name: "Projects", href: "/projects" },
-  { name: "FAQs", href: "/faqs" },
-  { name: "Contact", href: "/contact_us" },
+  { name: "Partner with us", href: "/partner" },
 ]
 
 export default function Navbar() {
@@ -40,12 +40,12 @@ export default function Navbar() {
     <header
       className={cn(
         "fixed top-0 z-50 w-full transition-all duration-300",
-        scrolled ? "bg-background/80 backdrop-blur-md border-b border-white/10" : "bg-transparent",
+        scrolled ? "bg-black/85 backdrop-blur-md border-b border-white/10" : "bg-transparent",
       )}
     >
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <Zap className="h-6 w-6 text-primary animate-pulse-slow" />
+          <Zap className="h-6 w-6 text-community" aria-hidden="true" />
           <span className="font-display text-xl font-bold">UPAI Labs</span>
         </Link>
 
@@ -55,7 +55,7 @@ export default function Navbar() {
             <Link
               key={item.name}
               href={item.href}
-              className="text-sm font-medium hover:text-primary transition-colors"
+              className="text-sm font-medium text-white/90 hover:text-community transition-colors"
             >
               {item.name}
             </Link>

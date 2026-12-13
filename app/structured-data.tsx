@@ -7,7 +7,7 @@ export default function StructuredData() {
     alternateName: ["UPAI Labs", "Uttar Pradesh AI Labs"],
     url: "https://upailabs.org",
     description:
-      "A Section 8 not-for-profit company building AI talent, open source and research in Uttar Pradesh, starting with Lucknow AI Labs.",
+      "A Section 8 not-for-profit company building AI and technology talent, open source and research in Uttar Pradesh, city by city, starting with its Lucknow chapter: AI Community Lucknow and Lucknow AI Labs.",
     foundingDate: "2025-03-29",
     address: {
       "@type": "PostalAddress",

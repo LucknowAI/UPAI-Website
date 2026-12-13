@@ -1,16 +1,17 @@
-// Organisations shown in the partners section. Only list an organisation that
-// has agreed to show its logo.
+// Organisations shown on the home page and on Partner with us. Only list an
+// organisation that has agreed to show its logo.
 // mark: the logo is a symbol without the name, so the name is shown under it.
 // tile: "dark" for logos made for dark backgrounds.
 export type Partner = {
   name: string;
-  logo: string;
+  logo?: string;
   href?: string;
   mark?: boolean;
   tile?: "dark";
 };
 
-// Independent communities we co-run events with.
+// Independent communities we co-run events with. They are partners, not part
+// of UPAI Labs. Without a logo, the name is shown on a dark tile.
 export const partnerCommunities: Partner[] = [
   {
     name: "GDG Lucknow",
@@ -19,6 +20,9 @@ export const partnerCommunities: Partner[] = [
     tile: "dark",
   },
   { name: "CIC Lucknow", logo: "/partners/cic-lucknow.png", tile: "dark" },
+  { name: "Android Lucknow", href: "https://www.commudle.com/communities/android-lucknow", tile: "dark" },
+  { name: "Django India", tile: "dark" },
+  { name: "GDG on Campus groups", tile: "dark" },
 ];
 
 // Companies, programmes and institutions that have supported our events.
@@ -40,3 +44,9 @@ export const organisations: Partner[] = [
   { name: "Tikaj", logo: "/partners/tikaj.png", tile: "dark" },
   { name: "UMAGA Edutech", logo: "/partners/umaga.png" },
 ];
+
+// The eight shown on the home page, in this order.
+const HOME = ["Google for Developers", "SIIC IIT Kanpur", "UP Startup Mission", "InMobi", "Paytm AI", "JetBrains", "DigitalOcean", "MLH"];
+export const homeOrganisations: Partner[] = HOME.map((name) => organisations.find((o) => o.name === name)).filter(
+  (o): o is Partner => Boolean(o)
+);

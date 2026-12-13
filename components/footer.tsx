@@ -1,233 +1,156 @@
+import Image from "next/image"
 import Link from "next/link"
-import { Zap, Github, Linkedin, MapPin, Phone, ArrowUpRight } from "lucide-react"
-import { HexMark } from "@/components/ui/hex"
-import { RiTwitterXLine, RiDiscordLine } from 'react-icons/ri';
-import { organisation } from "@/content/organisation";
+import { Zap, ArrowUpRight } from "lucide-react"
+import { organisation } from "@/content/organisation"
+
+type FooterLink = { label: string; href: string; tone?: "community" | "labs" }
+
+const COLUMNS: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "Explore",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "What we do", href: "/what-we-do" },
+      { label: "Events", href: "/events" },
+      { label: "Research", href: "/research" },
+      { label: "Projects", href: "/projects" },
+    ],
+  },
+  {
+    title: "Get involved",
+    links: [
+      { label: "Support us", href: "/support" },
+      { label: "Partner with us", href: "/partner" },
+      { label: "AI Community Lucknow", href: "https://aicommunity.lucknow.dev/", tone: "community" },
+      { label: "Lucknow AI Labs", href: "https://lucknowai.github.io/", tone: "labs" },
+      { label: "Volunteer", href: "https://lucknowai.github.io/volunteer/" },
+    ],
+  },
+  {
+    title: "Organisation",
+    links: [
+      { label: "Governance and transparency", href: "/governance" },
+      { label: "FAQs", href: "/faqs" },
+      { label: "Contact", href: "/contact_us" },
+      { label: "Code of conduct", href: "https://lucknowai.github.io/code-of-conduct/" },
+    ],
+  },
+]
+
+const SOCIAL = [
+  { label: "GitHub", href: "https://github.com/LucknowAI" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/lucknow-ai-labs/" },
+  { label: "X", href: "https://x.com/AILucknow" },
+  { label: "Discord", href: "https://discord.com/invite/QKw67PDZUm" },
+  { label: "YouTube", href: "https://www.youtube.com/@lucknowailabs/videos" },
+]
 
 const POLICY_LINKS = [
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
   { href: "/refund-policy", label: "Refunds" },
   { href: "/shipping-policy", label: "Shipping" },
-];
+]
+
+const TONE: Record<string, string> = {
+  community: "text-community hover:text-white",
+  labs: "text-labs-light hover:text-white",
+  plain: "text-white/70 hover:text-white",
+}
+
+function FooterItem({ link }: { link: FooterLink }) {
+  const className = `inline-flex items-center gap-0.5 transition-colors ${TONE[link.tone ?? "plain"]}`
+  if (link.href.startsWith("http")) {
+    return (
+      <a href={link.href} target="_blank" rel="noopener noreferrer" className={className}>
+        {link.label}
+        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+      </a>
+    )
+  }
+  return (
+    <Link href={link.href} className={className}>
+      {link.label}
+    </Link>
+  )
+}
 
 export default function Footer() {
   return (
-    <footer className="bg-black">
-      {/* Lucknow's skyline in the two community colours, the same drawing the Lucknow AI Labs site uses. */}
-      <div
+    <footer className="bg-black text-white">
+      {/* Uttar Pradesh from west to east, Noida to Sarnath, with Lucknow in the middle.
+          One grey line, no wing colours: it stands for the whole Foundation. */}
+      <Image
+        src="/up-panorama.svg"
+        alt=""
         aria-hidden="true"
-        className="mx-auto h-28 max-w-4xl opacity-90 md:h-44"
-        style={{
-          background: "linear-gradient(90deg, hsl(var(--secondary)), hsl(var(--primary)))",
-          WebkitMask: "url(/lucknow-skyline.png) center bottom / contain no-repeat",
-          mask: "url(/lucknow-skyline.png) center bottom / contain no-repeat",
-        }}
+        width={1600}
+        height={320}
+        unoptimized
+        className="mx-auto block h-auto w-[calc(100%-2rem)] max-w-[1220px] md:w-[calc(100%-4rem)]"
       />
-      <div className="container border-t border-white/10 pt-12 pb-12">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <Zap className="h-6 w-6 text-secondary animate-pulse-slow" />
-              <span className="text-xl font-bold">UPAI Labs</span>
-            </div>
-            <p className="text-muted-foreground mb-4">
-              Building AI talent, open source and research in Uttar Pradesh, starting with Lucknow.
+      <div className="border-t border-white/10">
+        <div className="container grid gap-10 pb-9 pt-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.2fr_1.2fr] lg:gap-8">
+          <div className="flex flex-col gap-3.5">
+            <span className="flex items-center gap-2.5 font-display text-xl font-bold">
+              <Zap className="h-[22px] w-[22px] text-community" aria-hidden="true" />
+              UPAI Labs
+            </span>
+            <p className="max-w-[280px] text-sm leading-relaxed text-white/70">
+              A Section 8 not-for-profit building AI and technology talent, open source and research in Uttar
+              Pradesh.
             </p>
-            <div className="flex gap-4">
-              <Link href="https://github.com/LucknowAI" className="text-muted-foreground hover:text-secondary transition-colors" target="_blank"
-              rel="noopener noreferrer">
-                <Github size={30} />
-                <span className="sr-only">GitHub</span>
-              </Link>
-              <Link href="https://x.com/AILucknow" className="text-muted-foreground hover:text-secondary transition-colors" target="_blank"
-              rel="noopener noreferrer">
-                <RiTwitterXLine size={30} />
-                <span className="sr-only">X</span>
-              </Link>
-              <Link href="https://www.linkedin.com/company/lucknow-ai-labs/" className="text-muted-foreground hover:text-secondary transition-colors" target="_blank"
-              rel="noopener noreferrer">
-                <Linkedin size={30} />
-                <span className="sr-only">LinkedIn</span>
-              </Link><Link href="https://discord.com/invite/QKw67PDZUm" className="text-muted-foreground hover:text-secondary transition-colors" target="_blank"
-              rel="noopener noreferrer">
-                <RiDiscordLine size={30} />
-                <span className="sr-only">Discord</span>
-              </Link>
-            </div>
-          </div>
-
-          <div>
-            <h2 className="font-semibold mb-4">Our communities</h2>
-            <ul className="space-y-2">
-              <li>
-                <a href="https://aicommunity.lucknow.dev/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-community transition-colors">
-                  <HexMark tone="community" />
-                  AI Community Lucknow
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a href="https://lucknowai.github.io/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-labs-light transition-colors">
-                  <HexMark tone="labs" />
-                  Lucknow AI Labs
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </li>
-            </ul>
-            <h2 className="font-semibold mt-6 mb-3">Partner communities</h2>
-            <ul className="space-y-2">
-              <li>
-                <a href="https://www.commudle.com/communities/gdg-lucknow" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-white transition-colors">
-                  <HexMark tone="partner" />
-                  GDG Lucknow
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </li>
-              <li className="inline-flex items-center gap-1.5 text-muted-foreground">
-                <HexMark tone="partner" />
-                CIC Lucknow
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="font-semibold mb-4">Quick links</h2>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/about" className="text-muted-foreground hover:text-secondary transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/events" className="text-muted-foreground hover:text-secondary transition-colors">
-                  Events
-                </Link>
-              </li>
-              <li>
-                <Link href="/research" className="text-muted-foreground hover:text-secondary transition-colors">
-                  Research
-                </Link>
-              </li>
-              <li>
-                <Link href="/projects" className="text-muted-foreground hover:text-secondary transition-colors">
-                  Projects
-                </Link>
-              </li>
-              <li>
-                <Link href="/faqs" className="text-muted-foreground hover:text-secondary transition-colors">
-                  FAQs
-                </Link>
-              </li>
-              <li>
-                <Link href="/support" className="text-muted-foreground hover:text-secondary transition-colors">
-                  Support us
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="font-semibold mb-4">Resources</h2>
-            <ul className="space-y-2">
-              <li>
-                <Link href="https://lucknowai.github.io/resources/" className="text-muted-foreground hover:text-secondary transition-colors" target="_blank" rel="noopener noreferrer">
-                  Learning resources
-                </Link>
-              </li>
-              <li>
-                <Link href="https://www.youtube.com/@lucknowailabs/videos" className="text-muted-foreground hover:text-secondary transition-colors" target="_blank" rel="noopener noreferrer">
-                  Talks on YouTube
-                </Link>
-              </li>
-              <li>
-                <Link href="https://github.com/LucknowAI" className="text-muted-foreground hover:text-secondary transition-colors" target="_blank" rel="noopener noreferrer">
-                  Open source on GitHub
-                </Link>
-              </li>
-              <li>
-                <Link href="https://lucknowai.github.io/code-of-conduct/" className="text-muted-foreground hover:text-secondary transition-colors" target="_blank" rel="noopener noreferrer">
-                  Code of conduct
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="font-semibold mb-4">Contact</h2>
-            <ul className="space-y-2">
-              <li className="flex items-start gap-2">
-                <MapPin className="h-5 w-5 shrink-0 text-muted-foreground mt-0.5" />
-                <address className="not-italic text-muted-foreground">
-                  {organisation.registeredOffice.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </address>
-              </li>
-              {organisation.phone && (
-                <li className="flex items-start gap-2">
-                  <Phone className="h-5 w-5 shrink-0 text-muted-foreground mt-0.5" />
-                  <a
-                    href={`tel:${organisation.phone.replace(/\s/g, "")}`}
-                    className="text-muted-foreground hover:text-secondary transition-colors"
-                  >
-                    {organisation.phone}
+            <ul className="flex flex-wrap gap-x-3.5 gap-y-2 text-sm">
+              {SOCIAL.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-community">
+                    {s.label}
                   </a>
                 </li>
-              )}
-              <li className="flex items-start gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-muted-foreground mt-0.5"
-                >
-                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                </svg>
-                <a
-                  href="mailto:hello@upailabs.org"
-                  className="text-muted-foreground hover:text-secondary transition-colors"
-                >
-                  hello@upailabs.org
-                </a>
-              </li>
+              ))}
             </ul>
+          </div>
+
+          {COLUMNS.map((column) => (
+            <nav key={column.title} aria-label={column.title} className="flex flex-col gap-2.5 text-sm">
+              <h2 className="mb-1 text-sm font-semibold text-white">{column.title}</h2>
+              <ul className="flex flex-col gap-2.5">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <FooterItem link={link} />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          <div className="flex flex-col gap-2.5 text-sm leading-normal">
+            <h2 className="mb-1 text-sm font-semibold text-white">Contact</h2>
+            <address className="not-italic text-white/70">
+              {organisation.registeredOffice.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
+            <a href={`mailto:${organisation.email}`} className="text-white/70 hover:text-white">
+              {organisation.email}
+            </a>
+            {organisation.phone && (
+              <a href={`tel:${organisation.phone.replace(/\s/g, "")}`} className="text-white/70 hover:text-white">
+                {organisation.phone}
+              </a>
+            )}
           </div>
         </div>
 
-        <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between gap-6">
-          <div className="text-sm text-muted-foreground space-y-1">
-            <p>
-              © 2025-{new Date().getFullYear()} {organisation.legalName}, a {organisation.type}.
-            </p>
-            <p>
-              CIN {organisation.cin}. Registered office: {organisation.registeredOffice.join(", ")}.
-            </p>
-            {organisation.grievanceContact && (
-              <p>
-                Grievances: {organisation.grievanceContact},{" "}
-                <a href={`mailto:${organisation.email}`} className="hover:text-secondary transition-colors">
-                  {organisation.email}
-                </a>
-              </p>
-            )}
-          </div>
-          <nav aria-label="Policies" className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+        <div className="container flex flex-col justify-between gap-3 border-t border-white/10 pb-8 pt-[18px] text-[13px] text-white/60 md:flex-row">
+          <p>
+            © 2025-{new Date().getFullYear()} {organisation.legalName}, a {organisation.type}. CIN {organisation.cin}.
+          </p>
+          <nav aria-label="Policies" className="flex flex-wrap gap-x-[18px] gap-y-2">
             {POLICY_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-muted-foreground hover:text-secondary transition-colors"
-              >
+              <Link key={link.href} href={link.href} className="underline underline-offset-4 hover:text-white">
                 {link.label}
               </Link>
             ))}
@@ -237,4 +160,3 @@ export default function Footer() {
     </footer>
   )
 }
-

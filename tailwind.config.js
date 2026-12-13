@@ -11,8 +11,9 @@ module.exports = {
     container: {
       center: true,
       padding: "2rem",
+      // Content is 1176px wide at most: 1240px with 32px either side.
       screens: {
-        "2xl": "1400px",
+        "2xl": "1240px",
       },
     },
     extend: {
@@ -21,7 +22,8 @@ module.exports = {
         display: ["var(--font-jakarta)", "var(--font-inter)", "var(--font-inter-ext)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
-        // The two communities: gold for AI Community Lucknow, blue for Lucknow AI Labs.
+        // The two wings: gold for the community wing (AI Community Lucknow), blue for
+        // the research and development wing (Lucknow AI Labs).
         community: "hsl(var(--secondary))",
         labs: { DEFAULT: "hsl(var(--primary))", light: "#7DA2F5" },
         border: {

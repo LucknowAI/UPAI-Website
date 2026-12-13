@@ -30,7 +30,7 @@ const jakarta = localFont({
 })
 
 const DESCRIPTION =
-  "UPAI Labs Foundation is a Section 8 not-for-profit in Lucknow. It runs AI Community Lucknow and Lucknow AI Labs, building AI talent, open source and research in Uttar Pradesh.";
+  "UPAI Labs Foundation is a Section 8 not-for-profit building AI and technology talent, open source and research in Uttar Pradesh, city by city, starting with Lucknow.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://upailabs.org"),
