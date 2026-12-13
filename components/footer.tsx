@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Zap, ArrowUpRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { organisation } from "@/content/organisation"
 
 type FooterLink = { label: string; href: string; tone?: "community" | "labs" }
@@ -92,10 +92,14 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container grid gap-10 pb-9 pt-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.2fr_1.2fr] lg:gap-8">
           <div className="flex flex-col gap-3.5">
-            <span className="flex items-center gap-2.5 font-display text-xl font-bold">
-              <Zap className="h-[22px] w-[22px] text-community" aria-hidden="true" />
-              UPAI Labs
-            </span>
+            <Image
+              src="/brand/upai-labs-foundation-white.svg"
+              alt="UPAI Labs Foundation"
+              width={220}
+              height={80}
+              unoptimized
+              className="h-auto w-[220px]"
+            />
             <p className="max-w-[280px] text-sm leading-relaxed text-white/70">
               A Section 8 not-for-profit building AI and technology talent, open source and research in Uttar
               Pradesh.
