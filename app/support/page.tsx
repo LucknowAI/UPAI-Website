@@ -90,10 +90,13 @@ export default function SupportPage() {
             </h2>
             <div className="mt-10 grid gap-x-12 gap-y-10 border-t border-white/10 pt-10 md:grid-cols-2">
               <div>
-                <h3 className="text-xl font-bold text-white">A one-time gift</h3>
+                <h3 className="text-xl font-bold text-white">Give once</h3>
                 {support.donationButtonId ? (
                   <>
-                    <p className="mt-3 leading-relaxed text-white/75">Any amount, by UPI, card or net banking.</p>
+                    <p className="mt-3 leading-relaxed text-white/75">
+                      Any amount, by UPI, card or net banking. A receipt reaches your email as soon as
+                      the payment goes through.
+                    </p>
                     <div className="mt-5">
                       <RazorpayButton buttonId={support.donationButtonId} />
                     </div>
@@ -110,15 +113,19 @@ export default function SupportPage() {
               </div>
 
               <div>
-                <h3 className="text-xl font-bold text-white">Monthly support</h3>
+                <h3 className="text-xl font-bold text-white">Give every month</h3>
                 <p className="mt-3 leading-relaxed text-white/75">
-                  A fixed amount every month helps us plan the year ahead. You can stop at any time.
+                  From ₹100 a month, by UPI AutoPay or card. A steady amount helps us plan the year
+                  ahead, and you can change or stop it from any receipt.
                 </p>
-                <p className="mt-4">
+                <p className="mt-5">
                   {support.monthlyUrl ? (
-                    <Link href={support.monthlyUrl} className={linkClass}>
-                      Become a monthly supporter
-                    </Link>
+                    <a
+                      href={support.monthlyUrl}
+                      className="inline-flex min-h-12 items-center rounded-full bg-white px-6 py-3 font-semibold text-black hover:bg-community"
+                    >
+                      Become a monthly patron
+                    </a>
                   ) : (
                     <Link href="/contact_us?topic=general" className={linkClass}>
                       Write to us to set it up

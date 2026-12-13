@@ -1,12 +1,12 @@
 import type { HexTone } from "@/components/ui/hex";
 
 // Settings for /support.
-// donationButtonId: the Razorpay Payment Button ID (starts with "pl_") for one-time gifts.
-// monthlyUrl: the monthly patrons page, once it is live on patrons.upailabs.org.
-// While either is empty, the page asks people to write in instead.
+// donationButtonId: the Razorpay Payment Button ID (starts with "pl_") for one-time contributions.
+// While it is empty, the page asks people to write in instead.
+// monthlyUrl: the monthly patrons page.
 export const support = {
   donationButtonId: "",
-  monthlyUrl: "",
+  monthlyUrl: "https://patrons.upailabs.org",
 };
 
 // What gifts make possible, shown on /support and in /support.md. The page adds a line of proof to each.
