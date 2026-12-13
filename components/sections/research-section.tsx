@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { hasType, pastEvents } from "@/lib/events";
+import { HexMark } from "@/components/ui/hex";
 
 const researchProjects = [
   {
@@ -33,28 +34,21 @@ export default function ResearchSection() {
 
   return (
     <section id="research" className="py-16 md:py-24 relative bg-black text-white">
-      <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container relative z-10 max-w-6xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <div className="flex justify-center mb-6">
-            <div className="px-5 py-1.5 bg-[#111] border border-white/10 rounded-full shadow-lg">
-              <p className="text-xl font-medium text-white flex items-center">
-                <span className="mr-2">•</span> Research
-              </p>
-            </div>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-white">Our </span>
-            <span className="text-gray-400">Research</span>
-          </h1>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+      <div className="container relative z-10">
+        <div className="mb-14">
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white">Our research</h1>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/75">
             We want Uttar Pradesh to produce AI research, not only use it. That starts with reading
             papers together and grows into our own work on problems that matter here.
           </p>
+          <p className="mt-3 flex items-center gap-2 text-white/60">
+            <HexMark tone="labs" />
+            Research happens at Lucknow AI Labs.
+          </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-8 md:gap-12">
+        <div className="flex flex-wrap gap-8 md:gap-12">
           {researchProjects.map((project) => (
             <div
               key={project.title}

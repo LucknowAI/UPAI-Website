@@ -2,31 +2,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { Github, ExternalLink } from "lucide-react";
 import { projects, ALL_PROJECTS_URL } from "@/content/projects";
+import { HexMark } from "@/components/ui/hex";
 
 export default function ProjectsSection() {
   return (
     <section id="projects" className="py-16 md:py-24 relative bg-black text-white">
-      <div className="absolute top-0 left-0 w-1/3 h-1/3 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container relative z-10 max-w-6xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <div className="flex justify-center mb-6">
-            <div className="px-5 py-1.5 bg-[#111] border border-white/10 rounded-full shadow-lg">
-              <p className="text-xl font-medium text-white flex items-center">
-                <span className="mr-2">•</span> Our Projects
-              </p>
-            </div>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-white">Built in the </span>
-            <span className="text-gray-400">open</span>
-          </h1>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+      <div className="container relative z-10">
+        <div className="mb-14">
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white">Built in the open</h1>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white/75">
             Everything our community builds is open source on{" "}
-            <a href="https://github.com/LucknowAI" className="underline hover:text-white">
+            <a href="https://github.com/LucknowAI" className="text-white underline underline-offset-4 hover:text-labs-light">
               GitHub
             </a>
             . Pick a project, read its README and open an issue or a pull request.
+          </p>
+          <p className="mt-3 flex items-center gap-2 text-white/60">
+            <HexMark tone="labs" />
+            Projects are built by members of Lucknow AI Labs.
           </p>
         </div>
 
