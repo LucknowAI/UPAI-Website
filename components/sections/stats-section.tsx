@@ -2,45 +2,35 @@ import { projects } from "@/content/projects";
 import { hasType, pastEvents } from "@/lib/events";
 
 // Numbers are calculated from the content files, so they always match what the
-// site actually lists. The member count is AI Community Lucknow's figure on Commudle.
+// site lists. The member count is AI Community Lucknow's figure on Commudle.
 export default function StatsSection() {
   const past = pastEvents();
   const hackathons = past.filter((e) => hasType(e, "hackathon")).length;
 
   const stats = [
-    { value: "5,000+", label: "Members in AI Community Lucknow" },
-    { value: String(past.length), label: "Events run or co-run since November 2023" },
-    { value: String(hackathons), label: "Hackathons" },
-    {
-      value: String(projects.length),
-      label: `Open-source projects, ${projects.filter((p) => p.active).length} in active development`,
-    },
+    { value: "5,000+", label: "members in AI Community Lucknow" },
+    { value: String(past.length), label: "events since November 2023" },
+    { value: String(hackathons), label: "hackathons" },
+    { value: String(projects.length), label: "open-source projects" },
   ];
 
   return (
-    <div>
-      <div className="flex justify-center mb-6">
-        <div className="px-6 py-2 bg-[#111] border border-white/10 rounded-full shadow-lg">
-          <p className="text-xl font-medium text-white"><span className="mr-2">•</span>Impact so far</p>
-        </div>
+    <section id="impact" aria-labelledby="impact-title" className="pb-16 md:pb-[72px]">
+      <div className="container">
+        <h2 id="impact-title" className="text-[22px] font-bold text-white/85">
+          Impact so far
+        </h2>
+        <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex min-w-0 flex-col-reverse gap-1.5 border-l border-[#3a3a3a] pl-5">
+              <dt className="text-[15px] text-white/70">{stat.label}</dt>
+              <dd className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-[56px] md:leading-none">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
-      <section className="py-24 relative bg-gradient-to-b from-background to-background/90">
-        <div className="container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {stats.map((stat) => (
-              <div key={stat.label} className="space-y-2">
-                <p className="text-4xl font-bold text-primary">{stat.value}</p>
-                <p className="text-muted-foreground">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-10 text-center text-sm text-muted-foreground">
-            Events counted from{" "}
-            <a href="/events" className="underline hover:text-primary">our events list</a>,
-            run by our two communities or together with partner communities. Member count from Commudle, December 2026.
-          </p>
-        </div>
-      </section>
-    </div>
+    </section>
   );
 }

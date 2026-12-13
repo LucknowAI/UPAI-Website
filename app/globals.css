@@ -48,6 +48,9 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
+  h1, h2, h3 {
+    @apply font-display;
+  }
 }
 
 /* Modern animations - MODIFIED to show content immediately */
