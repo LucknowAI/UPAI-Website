@@ -9,7 +9,6 @@ import Link from "next/link"
 const navItems = [
   { name: "About", href: "/about" },
   { name: "Events", href: "/events" },
-  { name: "Chapters", href: "/labs" },
   { name: "Research", href: "/research" },
   { name: "Projects", href: "/projects" },
   { name: "FAQs", href: "/faqs" },

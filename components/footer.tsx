@@ -60,11 +60,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/labs" className="text-muted-foreground hover:text-secondary transition-colors">
-                  Chapters
-                </Link>
-              </li>
-              <li>
                 <Link href="/research" className="text-muted-foreground hover:text-secondary transition-colors">
                   Research
                 </Link>
