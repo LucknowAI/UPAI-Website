@@ -1,11 +1,13 @@
 import Navbar from "@/components/navbar";
 import HeroSection from "@/components/sections/hero-section";
+import HomeAboutSection from "@/components/sections/home-about-section";
+import Activities from "@/components/sections/activities";
 import StatsSection from "@/components/sections/stats-section";
-import HowItWorksSection from "@/components/sections/how-it-works-section";
 import EventsSection from "@/components/sections/events-section";
+import GetInvolvedSection from "@/components/sections/get-involved-section";
 import PartnersSection from "@/components/sections/partners-section";
-import SupportCtaSection from "@/components/sections/support-cta-section";
 import Footer from "@/components/footer";
+import { ScrollButton } from "@/components/ui/scroll-button";
 import StructuredData from "./structured-data";
 import { Metadata } from "next";
 
@@ -30,18 +32,24 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
+        <div id="next-section"></div>
+
         <div className="space-y-12 md:space-y-16 pb-16">
           <StatsSection />
           {divider}
-          <HowItWorksSection />
+          <HomeAboutSection />
           {divider}
           <EventsSection />
           {divider}
+          <Activities />
+          {divider}
+          <GetInvolvedSection />
+          {divider}
           <PartnersSection />
-          <SupportCtaSection />
         </div>
       </main>
       <Footer />
+      <ScrollButton targetId="next-section" className="hidden md:inline-flex" />
     </div>
   );
 }
