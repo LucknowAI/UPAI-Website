@@ -9,12 +9,12 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://upailabs.org"),
-  title: "UPAI Labs | Uttar Pradesh AI Labs Foundation",
+  title: "UPAI Labs Foundation | AI talent and research in Uttar Pradesh",
   description: DESCRIPTION,
   applicationName: "UPAI Labs",
   authors: [{ name: "UPAI Labs Foundation" }],
   openGraph: {
-    title: "UPAI Labs | Uttar Pradesh AI Labs Foundation",
+    title: "UPAI Labs Foundation | AI talent and research in Uttar Pradesh",
     description: DESCRIPTION,
     url: "https://upailabs.org",
     siteName: "UPAI Labs",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@AILucknow",
-    title: "UPAI Labs | Uttar Pradesh AI Labs Foundation",
+    title: "UPAI Labs Foundation | AI talent and research in Uttar Pradesh",
     description: DESCRIPTION,
     images: ["/team.jpg"],
   },

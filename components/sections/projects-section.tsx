@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Github, ExternalLink } from "lucide-react";
-import { activeProjects, ALL_PROJECTS_URL } from "@/content/projects";
+import { projects, ALL_PROJECTS_URL } from "@/content/projects";
 
 export default function ProjectsSection() {
   return (
@@ -31,7 +31,7 @@ export default function ProjectsSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {activeProjects.map((project) => (
+          {projects.map((project) => (
             <div
               key={project.name}
               className="group flex flex-col rounded-2xl bg-[#111] border border-white/10 overflow-hidden hover:border-white/20 transition-all duration-300 shadow-xl"

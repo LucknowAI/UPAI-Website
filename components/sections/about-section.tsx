@@ -29,7 +29,7 @@ export default function AboutSection() {
             {/* Content Sections - Centered on mobile */}
             <div className="space-y-4 max-w-xl">
               <p className="text-gray-400 text-base leading-relaxed">
-                UPAI Labs is a Section 8 registered non-profit organisation (NGO) dedicated to building and sustaining AI-driven technology ecosystems in Tier-2 and Tier-3 cities across India. Founded by practitioners who experienced first-hand the absence of mentorship and research culture outside India's metro cities, UPAI Labs exists to bridge that gap & democratising access to AI education, open-source research, and collaborative innovation.
+                UPAI Labs Foundation is a Section 8 not-for-profit company that builds AI ecosystems in India's Tier-2 cities, starting with Uttar Pradesh. Its founders saw first-hand how little mentorship and research culture exists outside the metros, and started UPAI Labs to open up AI education, open-source research and collaboration to everyone.
               </p>
               <p className="text-gray-400 text-base leading-relaxed">
                 The Lucknow chapter, Lucknow AI Labs, is the organisation's founding chapter and flagship community. It operates as the nucleus of Lucknow's growing AI ecosystem, running workshops, hackathons, research collaborations, and mentorship programmes that serve students, professionals, entrepreneurs, and researchers across Uttar Pradesh.
@@ -51,18 +51,19 @@ export default function AboutSection() {
                 />
               </div>
               
-              {/* Video placeholder */}
-              <div className="rounded-xl overflow-hidden bg-gray-800 flex items-center justify-center h-40">
+              {/* Talks on YouTube */}
               <Link
-                  href="https://www.youtube.com/@lucknowailabs/videos"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Watch our talks on YouTube"
-                  className="w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center hover:bg-gray-600 transition-colors"
-                >
-                  <Play className="h-6 w-6 text-white" />
-                </Link>
-              </div>
+                href="https://www.youtube.com/@lucknowailabs/videos"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xl h-40 border border-white/10 bg-white/[0.03] p-5 flex flex-col justify-between hover:border-white/30 transition-colors"
+              >
+                <Play className="h-6 w-6 text-secondary" />
+                <span>
+                  <span className="block font-semibold text-white">Talks and sessions</span>
+                  <span className="block text-sm text-gray-300">Watch on YouTube</span>
+                </span>
+              </Link>
             </div>
             
             {/* Team image */}
@@ -91,7 +92,7 @@ export default function AboutSection() {
                 Our Mission
               </h2>
               <p className="text-gray-400 text-base leading-relaxed group-hover:text-gray-300 transition-colors duration-300">
-                To advance AI literacy, open-source research, and deep-tech collaboration through community-led workshops, hackathons, mentorship/Internship programmes, and ecosystem partnerships, beginning with Lucknow and expanding citywide across Uttar Pradesh.
+                To advance AI literacy, open-source research and deep-tech collaboration through community workshops, hackathons, mentorship and internship programmes and ecosystem partnerships, starting in Lucknow and growing city by city across Uttar Pradesh.
               </p>
             </div>
           </div>

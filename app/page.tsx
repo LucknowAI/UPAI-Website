@@ -15,7 +15,7 @@ import { Metadata } from "next";
 export const revalidate = 43200;
 
 export const metadata: Metadata = {
-  title: "UPAI Labs | Uttar Pradesh AI Labs Foundation",
+  title: "UPAI Labs Foundation | AI talent and research in Uttar Pradesh",
   description:
     "UPAI Labs Foundation is a Section 8 not-for-profit building AI talent, open source and research in Uttar Pradesh, starting with Lucknow AI Labs.",
   alternates: { canonical: "/" },

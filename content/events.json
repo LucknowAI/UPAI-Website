@@ -46,7 +46,7 @@
     "title": "GDSC WOW Lucknow 2024",
     "type": "talk",
     "format": "offline",
-    "organisers": "Google Developer Student Clubs, Lucknow (partner event)"
+    "organisers": "GDG on Campus communities in Lucknow, with AI Community Lucknow"
   },
   {
     "date": "2024-05-23",
@@ -72,7 +72,7 @@
     "title": "Build with AI 2024",
     "type": "workshop",
     "format": "online",
-    "organisers": "GDG Lucknow",
+    "organisers": "GDG on Campus SRM College, with AI Community Lucknow",
     "link": "https://www.commudle.com/communities/gdg-lucknow/events/build-with-ai-a95fe069-b028-4650-b1ac-9f8a6767b3d2",
     "recap": "/events/2024-06-29-build-with-ai/"
   },
@@ -405,20 +405,6 @@
     "organisers": "Lucknow AI Labs, with AI Community Lucknow",
     "link": "https://www.commudle.com/communities/upai-labs/hackathons",
     "note": "About 120 submissions and 20 finalist teams"
-  },
-  {
-    "date": "2026-10-31",
-    "title": "Hacktoberfest hack day",
-    "type": "hackathon",
-    "organisers": "Lucknow AI Labs",
-    "status": "unconfirmed"
-  },
-  {
-    "date": "2026-11-01",
-    "title": "Awadh AI Summit",
-    "type": "summit",
-    "organisers": "Lucknow AI Labs (UPAI Labs Foundation), with AI Community Lucknow",
-    "status": "unconfirmed"
   },
   {
     "date": "2026-11-14",

@@ -37,7 +37,7 @@ export default function HeroSection() {
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-4 text-white/90">
             UPAI Labs
           </h1>
-          <p className="text-lg md:text-xl text-white/60 mb-6">Uttar Pradesh AI Labs Foundation</p>
+          <p className="text-lg md:text-xl text-white/60 mb-6">UPAI Labs Foundation</p>
           <p className="text-xl md:text-2xl text-white/70 mb-12">
             Building AI talent, open source and research <br className="hidden md:block" />in Uttar Pradesh, starting with Lucknow
           </p>
