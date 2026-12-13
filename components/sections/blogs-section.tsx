@@ -95,14 +95,14 @@ export default function BlogsSection() {
           <div className="flex justify-center mb-6">
             <div className="px-5 py-1.5 bg-[#111] border border-white/10 rounded-full shadow-lg">
               <p className="text-xl font-medium text-white flex items-center">
-                <span className="mr-2">•</span> Blogs & Articles
+                <span aria-hidden="true" className="mr-2">•</span> Blogs & Articles
               </p>
             </div>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">
             <span className="text-white">Our </span>
-            <span className="text-gray-500">Insights</span>
-          </h2>
+            <span className="text-gray-400">Insights</span>
+          </h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
             Technical tutorials, research notes and reflections from our team. The posts here are by Aaditya (Ankit Kumar Pal), one of our founders, and are published on Medium.
           </p>
@@ -133,14 +133,14 @@ export default function BlogsSection() {
               </div>
               
               <div className="flex flex-col flex-1 p-6 relative z-20">
-                <h3 className="text-xl font-bold text-white mb-3 leading-snug break-words">
+                <h2 className="text-xl font-bold text-white mb-3 leading-snug break-words">
                   {blog.title}
-                </h3>
+                </h2>
                 <p className="text-gray-400 text-sm leading-relaxed tracking-wide flex-1 line-clamp-3">
                   {blog.description}
                 </p>
                 
-                <div className="mt-6 pt-4 border-t border-white/10 flex items-center text-primary font-medium text-sm">
+                <div className="mt-6 pt-4 border-t border-white/10 flex items-center text-blue-400 font-medium text-sm">
                   <BookOpen className="w-4 h-4 mr-2" />
                   Read Full Article
                   <ArrowRight className="w-4 h-4 ml-auto group-hover:translate-x-1 transition-transform" />

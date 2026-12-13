@@ -18,18 +18,12 @@ export default function FAQsPage() {
         <div className="space-y-12 md:space-y-16 pb-16">
           {/* FAQs Section */}
           <div className="container max-w-5xl mx-auto px-4 mt-8">
-            <div className="flex justify-center mb-6">
-              <div className="px-5 py-1.5 bg-[#111] border border-white/10 rounded-full shadow-lg">
-                <p className="text-lg font-medium text-white flex items-center">
-                  <span className="mr-2">•</span> FAQs
-                </p>
-              </div>
-            </div>
-            
-            <div className="mt-8">
-              <div className="p-4 bg-[#111] border border-white/10 rounded-xl backdrop-blur-lg">
-                <FAQs />
-              </div>
+            <h1 className="text-center text-4xl md:text-5xl font-bold text-white">
+              Frequently asked questions
+            </h1>
+
+            <div className="mt-10">
+              <FAQs />
             </div>
           </div>
         </div>

@@ -17,7 +17,7 @@ export default function HomeAboutSection() {
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
             <div className="mb-6">
               <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                <span className="text-gray-500">AI talent and research,</span>
+                <span className="text-gray-400">AI talent and research,</span>
                 <br />
                 <span className="text-white">beyond the metros</span>
               </h2>

@@ -20,7 +20,7 @@ export default function AboutSection() {
             {/* Main Heading - Centered on mobile */}
             <div className="mb-6">
               <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                <span className="text-gray-500">Building the AI ecosystem</span>
+                <span className="text-gray-400">Building the AI ecosystem</span>
                 <br />
                 <span className="text-white">of Tier-2 India</span>
               </h1>
@@ -120,27 +120,27 @@ export default function AboutSection() {
             <h2 className="text-2xl font-bold text-white mb-6">The organisation</h2>
             <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 text-sm">
               <div>
-                <dt className="text-gray-500">Legal name</dt>
+                <dt className="text-gray-400">Legal name</dt>
                 <dd className="text-white">UPAI Labs Foundation</dd>
               </div>
               <div>
-                <dt className="text-gray-500">Type</dt>
+                <dt className="text-gray-400">Type</dt>
                 <dd className="text-white">Section 8 not-for-profit company (Companies Act, 2013)</dd>
               </div>
               <div>
-                <dt className="text-gray-500">Incorporated</dt>
+                <dt className="text-gray-400">Incorporated</dt>
                 <dd className="text-white">March 2025, Registrar of Companies, Kanpur</dd>
               </div>
               <div>
-                <dt className="text-gray-500">Based in</dt>
+                <dt className="text-gray-400">Based in</dt>
                 <dd className="text-white">Lucknow, Uttar Pradesh</dd>
               </div>
               <div>
-                <dt className="text-gray-500">Directors</dt>
+                <dt className="text-gray-400">Directors</dt>
                 <dd className="text-white">Prashant Kumar Shukla, Ankit Kumar Pal, Abhishek Sahu</dd>
               </div>
               <div>
-                <dt className="text-gray-500">Chapters</dt>
+                <dt className="text-gray-400">Chapters</dt>
                 <dd className="text-white">
                   Lucknow AI Labs (Chapter 1,{" "}
                   <a href="https://lucknowai.github.io" className="underline hover:text-secondary">lucknowai.github.io</a>)

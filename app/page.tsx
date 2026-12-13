@@ -49,7 +49,7 @@ export default function Home() {
         </div>
       </main>
       <Footer />
-      <ScrollButton targetId="next-section" />
+      <ScrollButton targetId="next-section" className="hidden md:inline-flex" />
     </div>
   );
 }
