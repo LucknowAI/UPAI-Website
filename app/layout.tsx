@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
+import WebMCP from "@/components/webmcp"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -43,6 +44,7 @@ export default function RootLayout({
     <html lang="en-IN" className="dark">
       <body className={`${inter.className} min-h-screen bg-[#0d1117] text-white`}>
         {children}
+        <WebMCP />
       </body>
     </html>
   )

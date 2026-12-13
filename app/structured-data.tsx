@@ -9,7 +9,8 @@ export default function StructuredData() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "NGO",
+        // NGO is a kind of Organization; naming both helps tools that only look for Organization.
+        "@type": ["Organization", "NGO"],
         "@id": `${BASE}/#organization`,
         name: organisation.legalName,
         legalName: organisation.legalName,
@@ -57,6 +58,15 @@ export default function StructuredData() {
         name: "UPAI Labs",
         inLanguage: "en-IN",
         publisher: { "@id": `${BASE}/#organization` },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${BASE}/#webpage`,
+        url: BASE,
+        name: "UPAI Labs Foundation | AI talent and research in Uttar Pradesh",
+        isPartOf: { "@id": `${BASE}/#website` },
+        about: { "@id": `${BASE}/#organization` },
+        inLanguage: "en-IN",
       },
     ],
   };
