@@ -88,7 +88,17 @@ export default function SupportPage() {
               </div>
               <div className="mt-4 rounded-2xl border border-white/15 p-5">
                 <h3 className="text-xl font-bold text-white">Once</h3>
-                {support.donationButtonId ? (
+                {support.donationUrl ? (
+                  <>
+                    <p className="mt-2 text-[15px] leading-relaxed text-white/80">Any amount, by UPI, card or net banking.</p>
+                    <a
+                      href={support.donationUrl}
+                      className="mt-4 flex min-h-12 items-center justify-center rounded-full border border-white px-5 py-3 text-center font-semibold text-white hover:border-community hover:text-community"
+                    >
+                      Contribute once
+                    </a>
+                  </>
+                ) : support.donationButtonId ? (
                   <>
                     <p className="mt-2 text-[15px] leading-relaxed text-white/80">Any amount, by UPI, card or net banking.</p>
                     <div className="mt-4">
