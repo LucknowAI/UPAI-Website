@@ -14,5 +14,5 @@ export function middleware(req: NextRequest) {
 
 // Only the pages that have a Markdown version (lib/agent-content.ts MARKDOWN_PAGES).
 export const config = {
-  matcher: ["/", "/about", "/events", "/projects", "/faqs", "/support", "/contact_us"],
+  matcher: ["/", "/about", "/what-we-do", "/events", "/partner", "/projects", "/faqs", "/support", "/governance", "/contact_us"],
 };

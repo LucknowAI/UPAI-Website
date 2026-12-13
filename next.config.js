@@ -1,5 +1,5 @@
 // Pages with a Markdown version (keep in step with lib/agent-content.ts and middleware.ts).
-const MARKDOWN_PAGES = { '/': '/index.md', '/about': '/about.md', '/events': '/events.md', '/projects': '/projects.md', '/faqs': '/faqs.md', '/support': '/support.md', '/contact_us': '/contact_us.md' };
+const MARKDOWN_PAGES = { '/': '/index.md', '/about': '/about.md', '/what-we-do': '/what-we-do.md', '/events': '/events.md', '/partner': '/partner.md', '/projects': '/projects.md', '/faqs': '/faqs.md', '/support': '/support.md', '/governance': '/governance.md', '/contact_us': '/contact_us.md' };
 
 // RFC 8288 Link headers so agents can find the Markdown version, llms.txt and the MCP server.
 function agentHeaders() {
@@ -48,7 +48,7 @@ const nextConfig = {
     return [
       { source: '/.well-known/mcp/server-card.json', destination: '/mcp/server-card' },
       { source: '/index.md', destination: '/md' },
-      { source: '/:page(about|events|projects|faqs|support|contact_us).md', destination: '/md/:page' },
+      { source: '/:page(about|what-we-do|events|partner|projects|faqs|support|governance|contact_us).md', destination: '/md/:page' },
     ];
   },
   output: 'standalone',

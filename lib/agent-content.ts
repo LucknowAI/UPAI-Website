@@ -2,15 +2,19 @@
 // /about.md, ...), /llms.txt and the MCP tools all read from here. Everything
 // comes from the same content files as the HTML pages, so nothing new is claimed.
 import { organisation } from "@/content/organisation";
-import { communities, membersAsOf } from "@/content/communities";
+import { chapter, communities, membersAsOf } from "@/content/communities";
 import { projects, ALL_PROJECTS_URL } from "@/content/projects";
 import { directors } from "@/content/people";
 import { partnerCommunities, organisations as partnerOrgs } from "@/content/partners";
-import { costs } from "@/content/support";
+import { notes as supportNotes, outcomes as supportOutcomes, support, uses as supportUses } from "@/content/support";
+import { PARTNER_CONTACT, partnerSteps, partnerWays } from "@/content/partner";
+import { documentsOnRequest, incorporated, legalForm, registrations } from "@/content/governance";
 import faqs from "@/Data/faqdata.json";
 import {
   allEvents,
+  eventTypes,
   eventUrl,
+  hasType,
   formatEventDate,
   pastEvents,
   upcomingEvents,
@@ -20,16 +24,19 @@ import {
 
 export const BASE = "https://upailabs.org";
 
-export const SUMMARY = `${organisation.legalName} (UPAI Labs) is a ${organisation.type} based in Lucknow, Uttar Pradesh, India. It builds AI talent, open source and research in Uttar Pradesh through two communities: AI Community Lucknow and Lucknow AI Labs.`;
+export const SUMMARY = `${organisation.legalName} (UPAI Labs) is a ${organisation.type} based in Lucknow, Uttar Pradesh, India. It builds AI and technology talent, open source and research in Uttar Pradesh, city by city. Its first chapter is Lucknow, with two wings: AI Community Lucknow, the community wing, and Lucknow AI Labs, the research and development wing.`;
 
 /** Pages that have a Markdown version, keyed by their HTML path. */
 export const MARKDOWN_PAGES = {
   "/": { md: "/index.md", title: "Home", about: "what UPAI Labs is and how it works" },
   "/about": { md: "/about.md", title: "About", about: "how the Foundation is organised, its directors and partners" },
+  "/what-we-do": { md: "/what-we-do.md", title: "What we do", about: "the two wings of the Lucknow chapter and what each runs" },
   "/events": { md: "/events.md", title: "Events", about: "upcoming and past events" },
+  "/partner": { md: "/partner.md", title: "Partner with us", about: "how colleges, companies and communities work with us" },
   "/projects": { md: "/projects.md", title: "Projects", about: "open-source projects" },
   "/faqs": { md: "/faqs.md", title: "FAQs", about: "common questions" },
-  "/support": { md: "/support.md", title: "Support us", about: "what the work costs and ways to give" },
+  "/support": { md: "/support.md", title: "Support us", about: "what gifts make possible and how to give" },
+  "/governance": { md: "/governance.md", title: "Governance and transparency", about: "registration, tax and compliance status, documents and grievances" },
   "/contact_us": { md: "/contact_us.md", title: "Contact", about: "partnerships, speaking and volunteering" },
 } as const;
 
@@ -57,20 +64,21 @@ export function organisationMarkdown(): string {
 
 function communitiesMarkdown(): string {
   return communities
-    .map((c) => `- [${c.name}](${c.href}): ${c.role}. ${c.summary} ${c.members} members (as of ${membersAsOf}).`)
+    .map((c) => `- [${c.name}](${c.href}), ${c.wing.toLowerCase()}: ${c.summary} ${c.members} members (as of ${membersAsOf}).`)
     .join("\n");
 }
 
 export function eventLine(e: EventItem): string {
   const url = eventUrl(e);
   const title = url ? `[${e.title}](${url})` : e.title;
-  const bits = [TYPE_LABELS[e.type] ?? e.type, e.format, e.venue, `organised by ${e.organisers}`].filter(Boolean);
+  const types = eventTypes(e).map((t) => TYPE_LABELS[t] ?? t).join(" and ");
+  const bits = [types, e.format, e.venue, `organised by ${e.organisers}`].filter(Boolean);
   return `- ${formatEventDate(e.date)}: ${title} (${bits.join(", ")})`;
 }
 
 export function eventsMarkdown(opts: { upcomingOnly?: boolean; limit?: number; type?: string } = {}): string {
   const filter = (list: EventItem[]) =>
-    (opts.type ? list.filter((e) => e.type === opts.type) : list).slice(0, opts.limit ?? list.length);
+    (opts.type ? list.filter((e) => hasType(e, opts.type!)) : list).slice(0, opts.limit ?? list.length);
   const upcoming = filter(upcomingEvents());
   const lines = ["## Upcoming events", "", upcoming.length ? upcoming.map(eventLine).join("\n") : "None announced yet. Follow AI Community Lucknow on Commudle for new dates.", ""];
   if (!opts.upcomingOnly) {
@@ -115,9 +123,10 @@ export function pageMarkdown(path: PagePath): string {
         "",
         `> ${SUMMARY}`,
         "",
-        "## How it works",
+        `## Our ${chapter.name} (${chapter.since})`,
         "",
         communitiesMarkdown(),
+        `- Partner communities we co-run events with: ${partnerCommunities.map((p) => p.name).join(", ")}.`,
         "- Open source: members build projects in the open under github.com/LucknowAI.",
         "",
         "## Organisation",
@@ -136,7 +145,9 @@ export function pageMarkdown(path: PagePath): string {
         "",
         SUMMARY,
         "",
-        "## Communities we run",
+        `## How we are organised`,
+        "",
+        `${organisation.legalName} runs one chapter so far, the ${chapter.name}, with two wings:`,
         "",
         communitiesMarkdown(),
         "",
@@ -163,17 +174,92 @@ export function pageMarkdown(path: PagePath): string {
       return ["# Open-source projects", "", projectsMarkdown(), ""].join("\n");
     case "/faqs":
       return ["# Frequently asked questions", "", faqsMarkdown(), ""].join("\n");
+    case "/what-we-do":
+      return [
+        "# What we do",
+        "",
+        `Each UPAI Labs chapter is a city with two wings. The ${chapter.name} is the first.`,
+        "",
+        ...communities.flatMap((c) => [
+          `## ${c.name} (${c.wing.toLowerCase()})`,
+          "",
+          `${c.summary} Website: ${c.href}`,
+          "",
+          ...c.activities.map((a) => `- ${a.title}: ${a.text}${a.link ? ` [${a.link.label}](${a.link.href.startsWith("/") ? BASE + a.link.href : a.link.href})` : ""}`),
+          "",
+        ]),
+      ].join("\n");
+    case "/partner":
+      return [
+        "# Partner with us",
+        "",
+        "## Ways to work with us",
+        "",
+        partnerWays.map((w) => `- ${w.title}: ${w.text}`).join("\n"),
+        "",
+        "## How it works",
+        "",
+        partnerSteps.map((st, n) => `${n + 1}. ${st.lead}${st.rest}`).join("\n"),
+        "",
+        `Start a conversation: ${BASE}${PARTNER_CONTACT} or write to ${organisation.email}.`,
+        "",
+        "## Partner communities",
+        "",
+        partnerCommunities.map((p) => `- ${p.href ? `[${p.name}](${p.href})` : p.name}`).join("\n"),
+        "",
+        "## Organisations that have supported our events",
+        "",
+        partnerOrgs.map((p) => `- ${p.href ? `[${p.name}](${p.href})` : p.name}`).join("\n"),
+        "",
+      ].join("\n");
     case "/support":
       return [
         "# Support UPAI Labs",
         "",
-        `${organisation.legalName} is a ${organisation.type}. Gifts pay for the work below.`,
+        `${organisation.legalName} is a ${organisation.type}.`,
         "",
-        "## What the work costs",
+        "## What your support makes possible",
         "",
-        costs.map((c) => `- ${c.amount}: ${c.what}`).join("\n"),
+        supportOutcomes.map((o) => `- ${o.title}: ${o.text}`).join("\n"),
         "",
-        `To give, visit ${BASE}/support or write to ${organisation.email}.`,
+        "## Where the money goes",
+        "",
+        supportUses.map((u) => `- ${u}`).join("\n"),
+        "",
+        "## Before you give",
+        "",
+        supportNotes.map((n) => `- ${n.title}: ${n.text}`).join("\n"),
+        "",
+        support.donationButtonId
+          ? `To give once, use the form at ${BASE}/support.`
+          : `To give, write to ${organisation.email}; the giving form at ${BASE}/support is being set up.`,
+        ...(support.monthlyUrl ? [`To give every month: ${support.monthlyUrl}`] : []),
+        "",
+      ].join("\n");
+    case "/governance":
+      return [
+        "# Governance and transparency",
+        "",
+        "## Registration",
+        "",
+        [
+          `- Legal name: ${organisation.legalName}`,
+          `- Type: ${legalForm}`,
+          ...(organisation.cin ? [`- CIN: ${organisation.cin}`] : []),
+          `- Incorporated: ${incorporated}`,
+          `- Registered office: ${organisation.registeredOffice.join(", ")}`,
+          `- Directors: ${directors.map((d) => d.name).join(", ")}`,
+        ].join("\n"),
+        "",
+        "## Tax and compliance status",
+        "",
+        registrations.map((r) => `- ${r.name} (${r.allows}): ${r.status}`).join("\n"),
+        "",
+        "## Documents on request",
+        "",
+        documentsOnRequest.map((d) => `- ${d}`).join("\n"),
+        "",
+        `Ask for documents, or raise a query or grievance, at ${organisation.grievanceContact || organisation.email}.`,
         "",
       ].join("\n");
     case "/contact_us":

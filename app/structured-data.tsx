@@ -16,10 +16,10 @@ export default function StructuredData() {
         legalName: organisation.legalName,
         alternateName: ["UPAI Labs", "Uttar Pradesh AI Labs"],
         url: BASE,
-        logo: `${BASE}/logo.svg`,
+        logo: `${BASE}/brand/upai-labs-foundation.png`,
         image: `${BASE}/team.jpg`,
         description:
-          "A Section 8 not-for-profit company building AI talent, open source and research in Uttar Pradesh. It runs AI Community Lucknow and Lucknow AI Labs.",
+          "A Section 8 not-for-profit company building AI and technology talent, open source and research in Uttar Pradesh, city by city, starting with its Lucknow chapter: AI Community Lucknow and Lucknow AI Labs.",
         foundingDate: "2025-03-29",
         ...(organisation.cin && {
           identifier: { "@type": "PropertyValue", propertyID: "CIN", value: organisation.cin },

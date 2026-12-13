@@ -1,166 +1,189 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import { ArrowRight, Building2, CalendarHeart, Gift, Wrench } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import RazorpayButton from "@/components/razorpay-button";
-import { costs, support } from "@/content/support";
+import { HexMark } from "@/components/ui/hex";
+import { notes, support, outcomes as supportOutcomes, uses } from "@/content/support";
 import { organisation } from "@/content/organisation";
+import { projects } from "@/content/projects";
+import { pastEvents } from "@/lib/events";
+
+// Rebuild at most twice a day so the numbers stay current.
+export const revalidate = 43200;
 
 export const metadata: Metadata = {
   title: "Support us | UPAI Labs",
   description:
-    "Give to UPAI Labs Foundation, a Section 8 not-for-profit building AI talent, open source and research in Uttar Pradesh.",
+    "Support UPAI Labs Foundation, a Section 8 not-for-profit that runs free AI and technology events, open-source projects, AI research and mentorship in Uttar Pradesh.",
   alternates: { canonical: "/support" },
 };
 
-const card = "rounded-xl border border-white/10 bg-white/[0.03] p-6";
-const linkButton =
-  "inline-flex items-center gap-2 rounded-md border border-white/20 px-4 py-2 text-sm font-medium text-white hover:border-white/40 transition-colors";
-
-const notes = [
-  {
-    title: "Indian citizens only",
-    text: "We are not registered under the Foreign Contribution (Regulation) Act, so we can't accept money from foreign nationals, OCI or PIO card holders, or foreign accounts. Indian citizens living abroad can give from their own savings through Indian banking channels.",
-  },
-  {
-    title: "Not tax-deductible yet",
-    text: "Our 80G approval is pending. Until it comes through, donations don't qualify for a tax deduction. We will update this page when it does.",
-  },
-  {
-    title: "Private by default",
-    text: "We never publish amounts or contact details. We thank you by name only if you ask us to.",
-  },
-  {
-    title: "Receipts",
-    text: "You get a receipt by email as soon as your payment goes through.",
-  },
-];
+const linkClass = "text-white underline underline-offset-4 hover:text-community";
 
 export default function SupportPage() {
+  const events = pastEvents().length;
+
+  const proof: Record<string, string> = {
+    community: `${events} events since November 2023`,
+    labs: `${projects.length} open-source projects so far`,
+    both: "Across both wings",
+  };
+  const outcomes = supportOutcomes.map((item) => ({ ...item, proof: proof[item.tone] }));
+
   return (
     <div className="flex flex-col min-h-screen bg-black">
       <Navbar />
       <main className="flex-1 pt-28 pb-20">
-        <div className="container max-w-5xl mx-auto px-4 space-y-16">
-          <header className="max-w-3xl space-y-5">
-            <h1 className="text-4xl md:text-5xl font-bold text-white">Support our work</h1>
-            <p className="text-lg md:text-xl text-gray-300 leading-relaxed">
-              {organisation.legalName} is a {organisation.type} in Lucknow. Donations pay for free
-              community events, open-source projects, research and mentorship for students and
-              early-career engineers in Uttar Pradesh.
+        <div className="container space-y-20">
+          <header className="max-w-3xl">
+            <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-6xl">Support our work</h1>
+            <p className="mt-6 text-lg leading-relaxed text-white/75 md:text-xl">
+              {organisation.legalName} is a Section 8 not-for-profit in Lucknow. Your support keeps
+              our community events free and helps students and early-career engineers in Uttar
+              Pradesh learn and build in AI and technology, and do AI research.
             </p>
           </header>
 
-          <section aria-labelledby="costs" className="space-y-6">
-            <h2 id="costs" className="text-2xl md:text-3xl font-bold text-white">
-              What it costs
+          <section aria-labelledby="possible">
+            <h2 id="possible" className="text-3xl font-bold tracking-tight text-white md:text-4xl">
+              What your support makes possible
             </h2>
-            <div className="grid gap-4 md:grid-cols-3">
-              {costs.map((item) => (
-                <div key={item.amount} className={card}>
-                  <p className="text-2xl font-bold text-white">{item.amount}</p>
-                  <p className="mt-2 text-gray-300">{item.what}</p>
-                </div>
+            <ul className="mt-10 grid gap-10 border-t border-white/10 pt-10 md:grid-cols-3">
+              {outcomes.map((item) => (
+                <li key={item.title}>
+                  <h3 className="flex items-center gap-2 text-xl font-bold text-white">
+                    <HexMark tone={item.tone} />
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-white/75">{item.text}</p>
+                  <p className="mt-3 text-sm font-medium text-white/55">{item.proof}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
 
-          <section aria-labelledby="ways" className="space-y-6">
-            <h2 id="ways" className="text-2xl md:text-3xl font-bold text-white">
+          <section aria-labelledby="uses" className="grid gap-10 md:grid-cols-2">
+            <div>
+              <h2 id="uses" className="text-3xl font-bold tracking-tight text-white md:text-4xl">
+                How we use the money
+              </h2>
+              <p className="mt-4 leading-relaxed text-white/75">
+                As a Section 8 company, we must spend all our income on these aims, and we can&apos;t
+                pay any profit or dividend to our members.
+              </p>
+            </div>
+            <ul className="space-y-3 border-t border-white/10 pt-6 md:border-t-0 md:border-l md:pl-10 md:pt-0">
+              {uses.map((use) => (
+                <li key={use} className="flex items-start gap-3 text-lg text-white/85">
+                  <HexMark tone="partner" className="mt-1.5" />
+                  {use}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="ways">
+            <h2 id="ways" className="text-3xl font-bold tracking-tight text-white md:text-4xl">
               Ways to give
             </h2>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className={card}>
-                <Gift className="h-6 w-6 text-secondary" aria-hidden="true" />
-                <h3 className="mt-4 text-xl font-semibold text-white">One-time gift</h3>
-                <p className="mt-2 text-gray-300">Any amount, by UPI, card or net banking.</p>
-                <div className="mt-5">
-                  {support.donationButtonId ? (
-                    <RazorpayButton buttonId={support.donationButtonId} />
-                  ) : (
-                    <p className="text-gray-300">
-                      Write to{" "}
-                      <a href={`mailto:${organisation.email}`} className="underline hover:text-white">
-                        {organisation.email}
-                      </a>{" "}
-                      and we will send you our bank details.
-                    </p>
-                  )}
-                </div>
+            <div className="mt-10 grid gap-x-12 gap-y-10 border-t border-white/10 pt-10 md:grid-cols-2">
+              <div>
+                <h3 className="text-xl font-bold text-white">A one-time gift</h3>
+                {support.donationButtonId ? (
+                  <>
+                    <p className="mt-3 leading-relaxed text-white/75">Any amount, by UPI, card or net banking.</p>
+                    <div className="mt-5">
+                      <RazorpayButton buttonId={support.donationButtonId} />
+                    </div>
+                  </>
+                ) : (
+                  <p className="mt-3 leading-relaxed text-white/75">
+                    Any amount, by bank transfer. Write to{" "}
+                    <a href={`mailto:${organisation.email}`} className={linkClass}>
+                      {organisation.email}
+                    </a>{" "}
+                    and we will send you our bank details.
+                  </p>
+                )}
               </div>
 
-              <div className={card}>
-                <CalendarHeart className="h-6 w-6 text-secondary" aria-hidden="true" />
-                <h3 className="mt-4 text-xl font-semibold text-white">Monthly support</h3>
-                <p className="mt-2 text-gray-300">
-                  A fixed amount every month helps us plan the year ahead. Cancel any time.
+              <div>
+                <h3 className="text-xl font-bold text-white">Monthly support</h3>
+                <p className="mt-3 leading-relaxed text-white/75">
+                  A fixed amount every month helps us plan the year ahead. You can stop at any time.
                 </p>
-                <div className="mt-5">
+                <p className="mt-4">
                   {support.monthlyUrl ? (
-                    <Link href={support.monthlyUrl} className={linkButton}>
-                      Become a monthly patron <ArrowRight className="h-4 w-4" />
+                    <Link href={support.monthlyUrl} className={linkClass}>
+                      Become a monthly supporter
                     </Link>
                   ) : (
-                    <Link href="/contact_us?topic=general" className={linkButton}>
-                      Write to us to set it up <ArrowRight className="h-4 w-4" />
+                    <Link href="/contact_us?topic=general" className={linkClass}>
+                      Write to us to set it up
                     </Link>
                   )}
-                </div>
+                </p>
               </div>
 
-              <div className={card}>
-                <Building2 className="h-6 w-6 text-secondary" aria-hidden="true" />
-                <h3 className="mt-4 text-xl font-semibold text-white">Companies and sponsors</h3>
-                <p className="mt-2 text-gray-300">
-                  Sponsor an event or a programme. We send you a letter of acknowledgement and you
-                  pay by bank transfer.
-                </p>
-                <p className="mt-2 text-gray-300">
-                  We can&apos;t receive CSR funds directly yet. The CSR rules ask for a three-year
-                  track record, so we expect to qualify in 2028.
-                </p>
-                <div className="mt-5">
-                  <Link href="/contact_us?topic=partnership" className={linkButton}>
-                    Talk to us about sponsorship <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-
-              <div className={card}>
-                <Wrench className="h-6 w-6 text-secondary" aria-hidden="true" />
-                <h3 className="mt-4 text-xl font-semibold text-white">Time and resources</h3>
-                <p className="mt-2 text-gray-300">
+              <div>
+                <h3 className="text-xl font-bold text-white">Time and resources</h3>
+                <p className="mt-3 leading-relaxed text-white/75">
                   A venue for an event, cloud credits, equipment for workshops, or your time as a
                   mentor or speaker.
                 </p>
-                <div className="mt-5">
-                  <Link href="/contact_us?topic=volunteer" className={linkButton}>
-                    Offer help <ArrowRight className="h-4 w-4" />
+                <p className="mt-4">
+                  <Link href="/contact_us?topic=volunteer" className={linkClass}>
+                    Offer help
                   </Link>
-                </div>
+                </p>
               </div>
             </div>
+            <p className="mt-10 text-white/75">
+              A company sponsoring an event or a programme?{" "}
+              <Link href="/partner" className={linkClass}>
+                See Partner with us
+              </Link>
+            </p>
           </section>
 
-          <section aria-labelledby="before" className="space-y-6">
-            <h2 id="before" className="text-2xl md:text-3xl font-bold text-white">
+          <section aria-labelledby="grants" className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 md:p-10">
+            <h2 id="grants" className="text-2xl font-bold tracking-tight text-white md:text-3xl">
+              Planning a grant or CSR programme?
+            </h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-white/75">
+              We are happy to share our registration documents, our plans and recaps of past events.
+              We can&apos;t receive CSR funds directly yet: the CSR rules ask for a three-year track
+              record, so we expect to qualify in 2028. Write to{" "}
+              <a href={`mailto:${organisation.email}`} className={linkClass}>
+                {organisation.email}
+              </a>
+              , or read about our{" "}
+              <Link href="/governance" className={linkClass}>
+                governance and transparency
+              </Link>
+              .
+            </p>
+          </section>
+
+          <section aria-labelledby="before">
+            <h2 id="before" className="text-3xl font-bold tracking-tight text-white md:text-4xl">
               Before you give
             </h2>
-            <dl className="grid gap-6 md:grid-cols-2">
+            <dl className="mt-10 grid gap-x-12 gap-y-8 border-t border-white/10 pt-10 md:grid-cols-2">
               {notes.map((note) => (
                 <div key={note.title}>
                   <dt className="font-semibold text-white">{note.title}</dt>
-                  <dd className="mt-1 text-gray-300 leading-relaxed">{note.text}</dd>
+                  <dd className="mt-1 leading-relaxed text-white/75">{note.text}</dd>
                 </div>
               ))}
             </dl>
-            <p className="text-gray-300">
+            <p className="mt-10 text-white/75">
               Please read our{" "}
-              <Link href="/terms" className="underline hover:text-white">terms</Link>,{" "}
-              <Link href="/refund-policy" className="underline hover:text-white">refund policy</Link>{" "}
+              <Link href="/terms" className={linkClass}>terms</Link>,{" "}
+              <Link href="/refund-policy" className={linkClass}>refund policy</Link>{" "}
               and{" "}
-              <Link href="/privacy" className="underline hover:text-white">privacy policy</Link>{" "}
+              <Link href="/privacy" className={linkClass}>privacy policy</Link>{" "}
               before you give.
             </p>
           </section>

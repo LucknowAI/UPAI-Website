@@ -1,45 +1,47 @@
 import Navbar from "@/components/navbar";
 import HeroSection from "@/components/sections/hero-section";
 import StatsSection from "@/components/sections/stats-section";
-import HowItWorksSection from "@/components/sections/how-it-works-section";
-import EventsSection from "@/components/sections/events-section";
-import PartnersSection from "@/components/sections/partners-section";
-import SupportCtaSection from "@/components/sections/support-cta-section";
+import ChaptersSection from "@/components/sections/chapters-section";
+import RecentSection from "@/components/sections/recent-section";
+import OrganisationsStrip from "@/components/sections/organisations-strip";
+import CtaSection from "@/components/sections/cta-section";
 import Footer from "@/components/footer";
 import StructuredData from "./structured-data";
 import { Metadata } from "next";
 
-// Rebuild at most twice a day so the next event and the stats stay current.
+// Rebuild at most twice a day so the event count stays current.
 export const revalidate = 43200;
 
 export const metadata: Metadata = {
   title: "UPAI Labs Foundation | AI talent and research in Uttar Pradesh",
   description:
-    "UPAI Labs Foundation is a Section 8 not-for-profit in Lucknow. It runs AI Community Lucknow and Lucknow AI Labs, building AI talent, open source and research in Uttar Pradesh.",
+    "UPAI Labs Foundation is a Section 8 not-for-profit building AI and technology talent, open source and research in Uttar Pradesh, city by city, starting with Lucknow.",
   alternates: { canonical: "/" },
 };
 
-const divider = (
-  <div className="h-px w-full max-w-5xl mx-auto bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-);
-
+// The home page introduces and routes: who we are, the numbers, how we are
+// organised, the latest work, who we work with and how to help. Everything
+// else lives on its own page.
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-black">
+    <div className="flex min-h-screen flex-col bg-black">
       <StructuredData />
       <Navbar />
       <main className="flex-1">
         <HeroSection />
-        <div className="space-y-12 md:space-y-16 pb-16">
-          <StatsSection />
-          {divider}
-          <HowItWorksSection />
-          {divider}
-          <EventsSection />
-          {divider}
-          <PartnersSection />
-          <SupportCtaSection />
-        </div>
+        <StatsSection />
+        <ChaptersSection />
+        <RecentSection />
+        <OrganisationsStrip />
+        <CtaSection
+          id="help-title"
+          heading="Help grow AI talent in Uttar Pradesh"
+          actions={[
+            { label: "Support our work", href: "/support", style: "primary" },
+            { label: "Partner with us", href: "/partner", style: "outline" },
+            { label: "Join the community", href: "https://aicommunity.lucknow.dev/", style: "community" },
+          ]}
+        />
       </main>
       <Footer />
     </div>
