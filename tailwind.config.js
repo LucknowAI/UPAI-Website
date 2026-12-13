@@ -16,7 +16,14 @@ module.exports = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-inter)", "var(--font-inter-ext)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-jakarta)", "var(--font-inter)", "var(--font-inter-ext)", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
       colors: {
+        // The two communities: gold for AI Community Lucknow, blue for Lucknow AI Labs.
+        community: "hsl(var(--secondary))",
+        labs: { DEFAULT: "hsl(var(--primary))", light: "#7DA2F5" },
         border: {
           DEFAULT: "hsl(var(--border))",
           light: "rgba(255, 255, 255, 0.1)",

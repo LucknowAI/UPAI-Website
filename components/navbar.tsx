@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
 import { Menu, X, Zap } from "lucide-react"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
@@ -47,7 +46,7 @@ export default function Navbar() {
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <Zap className="h-6 w-6 text-primary animate-pulse-slow" />
-          <span className="text-xl font-bold">UPAI Labs</span>
+          <span className="font-display text-xl font-bold">UPAI Labs</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -61,9 +60,12 @@ export default function Navbar() {
               {item.name}
             </Link>
           ))}
-          <Button asChild variant="default" size="sm">
-            <Link href="/support">Support us</Link>
-          </Button>
+          <Link
+            href="/support"
+            className="rounded-full bg-white px-4 py-1.5 text-sm font-medium text-black transition-colors hover:bg-white/90"
+          >
+            Support us
+          </Link>
         </nav>
 
         {/* Mobile Menu Button */}
@@ -95,11 +97,13 @@ export default function Navbar() {
               </Link>
             ))}
             <div className="pt-4">
-              <Button asChild variant="default" size="sm" className="w-full">
-                <Link href="/support" onClick={() => setMobileMenuOpen(false)}>
-                  Support us
-                </Link>
-              </Button>
+              <Link
+                href="/support"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block rounded-full bg-white px-4 py-2 text-center text-sm font-medium text-black transition-colors hover:bg-white/90"
+              >
+                Support us
+              </Link>
             </div>
           </nav>
         </div>
