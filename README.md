@@ -61,5 +61,6 @@ Hostinger builds and deploys from GitHub. Merging into `main` publishes the site
 
 ## Security notes
 
-- The Next.js image optimizer is turned off (`images.unoptimized` in `next.config.js`) because Next.js 14 has unpatched advisories in it. Re-enable it after upgrading to Next.js 15.5 or newer.
+- The site runs on Next.js 15 and React 19. Hostinger needs Node.js 18.18 or newer (20 or 22 recommended).
+- The image optimizer is on. SVG logos are served as they are (`unoptimized` on those images), since the optimizer does not handle SVG.
 - The contact form never emails the address a visitor types in, accepts plain email addresses only, and is rate limited.

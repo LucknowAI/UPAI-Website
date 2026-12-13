@@ -14,6 +14,7 @@ function Tile({ partner }: { partner: Partner }) {
         alt={partner.mark ? "" : partner.name}
         width={160}
         height={partner.mark ? 40 : 56}
+        unoptimized={partner.logo.endsWith(".svg")}
         className={`w-auto max-w-[85%] object-contain ${partner.mark ? "h-9" : "h-11"}`}
       />
       {partner.mark && (
