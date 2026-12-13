@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { pastEvents } from "@/lib/events";
+import { hasType, pastEvents } from "@/lib/events";
 
 const researchProjects = [
   {
@@ -29,7 +29,7 @@ const areas = [
 ];
 
 export default function ResearchSection() {
-  const paperSessions = pastEvents().filter((e) => e.type === "paper-reading").length;
+  const paperSessions = pastEvents().filter((e) => hasType(e, "paper-reading")).length;
 
   return (
     <section id="research" className="py-16 md:py-24 relative bg-black text-white">
