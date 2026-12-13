@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { Zap, Github, Linkedin, MapPin, Phone } from "lucide-react"
+import { Zap, Github, Linkedin, MapPin, Phone, ArrowUpRight } from "lucide-react"
+import { HexMark } from "@/components/ui/hex"
 import { RiTwitterXLine, RiDiscordLine } from 'react-icons/ri';
 import { organisation } from "@/content/organisation";
 
@@ -12,9 +13,19 @@ const POLICY_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 py-12 bg-background">
-      <div className="container">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="bg-black">
+      {/* Lucknow's skyline in the two community colours, the same drawing the Lucknow AI Labs site uses. */}
+      <div
+        aria-hidden="true"
+        className="mx-auto h-28 max-w-4xl opacity-90 md:h-44"
+        style={{
+          background: "linear-gradient(90deg, hsl(var(--secondary)), hsl(var(--primary)))",
+          WebkitMask: "url(/lucknow-skyline.png) center bottom / contain no-repeat",
+          mask: "url(/lucknow-skyline.png) center bottom / contain no-repeat",
+        }}
+      />
+      <div className="container border-t border-white/10 pt-12 pb-12">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Zap className="h-6 w-6 text-secondary animate-pulse-slow" />
@@ -47,7 +58,41 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-semibold mb-4">Quick Links</h2>
+            <h2 className="font-semibold mb-4">Our communities</h2>
+            <ul className="space-y-2">
+              <li>
+                <a href="https://aicommunity.lucknow.dev/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-community transition-colors">
+                  <HexMark tone="community" />
+                  AI Community Lucknow
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a href="https://lucknowai.github.io/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-labs-light transition-colors">
+                  <HexMark tone="labs" />
+                  Lucknow AI Labs
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
+            <h2 className="font-semibold mt-6 mb-3">Partner communities</h2>
+            <ul className="space-y-2">
+              <li>
+                <a href="https://www.commudle.com/communities/gdg-lucknow" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-white transition-colors">
+                  <HexMark tone="partner" />
+                  GDG Lucknow
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li className="inline-flex items-center gap-1.5 text-muted-foreground">
+                <HexMark tone="partner" />
+                CIC Lucknow
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="font-semibold mb-4">Quick links</h2>
             <ul className="space-y-2">
               <li>
                 <Link href="/about" className="text-muted-foreground hover:text-secondary transition-colors">
@@ -109,7 +154,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-semibold mb-4">Contact Us</h2>
+            <h2 className="font-semibold mb-4">Contact</h2>
             <ul className="space-y-2">
               <li className="flex items-start gap-2">
                 <MapPin className="h-5 w-5 shrink-0 text-muted-foreground mt-0.5" />

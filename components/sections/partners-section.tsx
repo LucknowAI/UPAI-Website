@@ -34,25 +34,26 @@ function Tile({ partner }: { partner: Partner }) {
 
 export default function PartnersSection() {
   return (
-    <section id="partners" className="py-16 md:py-24">
-      <div className="container max-w-5xl mx-auto px-4 space-y-12">
-        <div className="text-center space-y-3">
-          <h2 className="text-3xl md:text-4xl font-bold text-white">Partners</h2>
-          <p className="text-lg text-gray-300">Communities and organisations we have run events with.</p>
+    <section id="partners" aria-labelledby="partners-title" className="py-16 md:py-24">
+      <div className="container space-y-12">
+        <div>
+          <h2 id="partners-title" className="text-3xl md:text-4xl font-bold tracking-tight text-white">Partners</h2>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-white/75">
+            Communities, companies, colleges and public programmes that have run or supported our
+            events.
+          </p>
         </div>
         <div className="space-y-4">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400">Partner communities</h3>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          <h3 className="text-base font-semibold text-white/70">Partner communities</h3>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-6">
             {partnerCommunities.map((partner) => (
               <Tile key={partner.name} partner={partner} />
             ))}
           </div>
         </div>
         <div className="space-y-4">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400">
-            Organisations we&apos;ve worked with
-          </h3>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          <h3 className="text-base font-semibold text-white/70">Organisations we&apos;ve worked with</h3>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-6">
             {organisations.map((partner) => (
               <Tile key={partner.name} partner={partner} />
             ))}

@@ -1,13 +1,12 @@
 import Navbar from "@/components/navbar";
 import HeroSection from "@/components/sections/hero-section";
-import HomeAboutSection from "@/components/sections/home-about-section";
-import Activities from "@/components/sections/activities";
 import StatsSection from "@/components/sections/stats-section";
+import FamilySection from "@/components/sections/family-section";
 import EventsSection from "@/components/sections/events-section";
-import GetInvolvedSection from "@/components/sections/get-involved-section";
+import PeopleSection from "@/components/sections/people-section";
 import PartnersSection from "@/components/sections/partners-section";
+import GetInvolvedSection from "@/components/sections/get-involved-section";
 import Footer from "@/components/footer";
-import { ScrollButton } from "@/components/ui/scroll-button";
 import StructuredData from "./structured-data";
 import { Metadata } from "next";
 
@@ -22,9 +21,14 @@ export const metadata: Metadata = {
 };
 
 const divider = (
-  <div className="h-px w-full max-w-5xl mx-auto bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+  <div className="container">
+    <div className="h-px bg-white/10" />
+  </div>
 );
 
+// The order follows what a first-time visitor, or a funder, needs to know:
+// who we are, what we have done, how we work, the latest work, who runs it,
+// who we work with, and how to get involved.
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-black">
@@ -32,24 +36,20 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
-        <div id="next-section"></div>
-
-        <div className="space-y-12 md:space-y-16 pb-16">
-          <StatsSection />
-          {divider}
-          <HomeAboutSection />
-          {divider}
-          <EventsSection />
-          {divider}
-          <Activities />
-          {divider}
-          <GetInvolvedSection />
-          {divider}
-          <PartnersSection />
-        </div>
+        {divider}
+        <StatsSection />
+        {divider}
+        <FamilySection />
+        {divider}
+        <EventsSection />
+        {divider}
+        <PeopleSection onHome />
+        {divider}
+        <PartnersSection />
+        {divider}
+        <GetInvolvedSection />
       </main>
       <Footer />
-      <ScrollButton targetId="next-section" className="hidden md:inline-flex" />
     </div>
   );
 }
