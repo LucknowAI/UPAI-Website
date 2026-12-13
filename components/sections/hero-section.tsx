@@ -1,97 +1,84 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Mail } from "lucide-react";
-import Tilt from "react-parallax-tilt";
+import { ArrowRight } from "lucide-react";
+import { organisation } from "@/content/organisation";
 
 export default function HeroSection() {
-  const images = [
-    { src: "/6.jpg", alt: "Bara Imambara, Lucknow", x: 225, y: 225 },
-    { src: "/5.jpg", alt: "The ghats of Varanasi", x: 225, y: 75 },
-    { src: "/4.jpg", alt: "The Taj Mahal, Agra", x: 360, y: 150 },
-    { src: "/3.jpg", alt: "Rumi Darwaza, Lucknow", x: 360, y: 300 },
-    { src: "/7.jpg", alt: "Kanpur Museum", x: 225, y: 375 },
-    { src: "/33.JPG", alt: "Speakers at the Gen AI Awadh Summit, Lucknow", x: 90, y: 300 },
-    { src: "/9.jpg", alt: "Agra Fort", x: 90, y: 150 },
-  ];
-
-  const hexSize = 165;
-
   return (
-    <section id="hero" className="py-6 relative">
-    <div className="container mx-auto bg-black text-white overflow-hidden relative">
-
-        {/* Main content */}
-        <div className="flex flex-col md:flex-row min-h-screen">
-        {/* Left section */}
-        <div className="flex-1 flex flex-col px-8 md:px-16 py-16 mt-12">
-          <div className="flex  mb-6">
-          <div className="px-5 py-1.5 bg-[#111] border border-white/10 rounded-full shadow-lg">
-            <p className="text-xl font-medium text-white flex items-center">
-              <span className="mr-2">•</span> नमस्ते, एआई उत्तर प्रदेश
+    <section id="hero" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
+      <div className="container mx-auto px-4">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+          <div className="max-w-2xl">
+            <p className="text-sm font-medium text-secondary">
+              {organisation.legalName} · Lucknow
+            </p>
+            <h1 className="mt-4 text-4xl font-bold tracking-tight text-white md:text-6xl">
+              AI talent and research, built in Uttar Pradesh.
+            </h1>
+            <p className="mt-6 text-lg leading-relaxed text-gray-300 md:text-xl">
+              We run AI Community Lucknow, an open community for events and workshops, and Lucknow
+              AI Labs, where members build open-source projects and do research. {organisation.legalName}{" "}
+              is a Section 8 not-for-profit.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/support"
+                className="rounded-md bg-primary px-6 py-3 font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+              >
+                Support our work
+              </Link>
+              <Link
+                href="/contact_us?topic=partnership"
+                className="rounded-md border border-white/25 px-6 py-3 font-medium text-white hover:border-white/50 transition-colors"
+              >
+                Partner with us
+              </Link>
+            </div>
+            <p className="mt-6 text-gray-300">
+              Looking for events?{" "}
+              <Link
+                href="https://aicommunity.lucknow.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-white underline underline-offset-4 hover:text-secondary"
+              >
+                Join AI Community Lucknow <ArrowRight className="h-4 w-4" />
+              </Link>
             </p>
           </div>
-        </div>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-4 text-white/90">
-            UPAI Labs
-          </h1>
-          <p className="text-lg md:text-xl text-white/60 mb-6">UPAI Labs Foundation</p>
-          <p className="text-xl md:text-2xl text-white/70 mb-12">
-            Building AI talent, open source and research <br className="hidden md:block" />in Uttar Pradesh, starting with Lucknow
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link
-              href="https://chat.whatsapp.com/IAM2fp4IoLiGbuI6ZeNfzH"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white text-black font-medium px-8 py-3 rounded-full hover:bg-white/90 transition-colors"
-            >
-              Join Our Community
-            </Link>
-            <Link
-              href="/contact_us"
-              className="flex items-center gap-2 text-white font-medium px-4 py-3 hover:text-white/80 transition-colors"
-            >
-              <Mail className="w-5 h-5" />
-              Contact Us
-            </Link>
-          </div>
-        </div>
 
-          {/* Right Section: Honeycomb collage grid */}
-        
-        <div className="flex-1 flex items-center justify-center relative">
-          <Tilt>
-          <div className="relative scale-[0.75] sm:scale-100 origin-center" style={{ width: 450, height: 450 }}>
-            {images.map((img, idx) => (
-              <div
-                key={idx}
-                className="absolute overflow-hidden shadow-lg"
-                style={{
-                  width: hexSize,
-                  height: hexSize,
-                  left: img.x - hexSize / 2,
-                  top: img.y - hexSize / 2,
-                  clipPath: 'polygon(25% 6.7%,75% 6.7%,100% 50%,75% 93.3%,25% 93.3%,0% 50%)',
-                }}
-              >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  sizes="165px"
-                  priority={idx < 3}
-                  className="object-cover"
-                />
-              </div>
-            ))}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="relative col-span-2 aspect-[16/9] overflow-hidden rounded-xl">
+              <Image
+                src="/event.jpg"
+                alt="A packed hall at one of our community events in Lucknow"
+                fill
+                priority
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+              <Image
+                src="/team.jpg"
+                alt="The UPAI Labs team"
+                fill
+                sizes="(min-width: 1024px) 22vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+              <Image
+                src="/33.JPG"
+                alt="Speakers at the Gen AI Awadh Summit, Lucknow"
+                fill
+                sizes="(min-width: 1024px) 22vw, 50vw"
+                className="object-cover"
+              />
+            </div>
           </div>
-          </Tilt>
         </div>
       </div>
-    </div>
     </section>
-  )
+  );
 }
