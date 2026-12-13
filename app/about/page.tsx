@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import OrganisedMap from "@/components/sections/organised-map";
+import CtaSection from "@/components/sections/cta-section";
 import { HEX_CLIP } from "@/components/ui/hex";
 import { directors } from "@/content/people";
 import { organisation } from "@/content/organisation";
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 const section = "border-t border-white/10";
 const inner = "container py-14 md:py-16";
 const body = "text-[17px] leading-[1.65] text-white/80";
-const link = "text-white underline underline-offset-4 hover:text-community";
+const link = "text-labs-light underline underline-offset-4 hover:text-white";
 
 function initials(name: string) {
   const parts = name.split(" ");
@@ -185,6 +186,16 @@ export default function AboutPage() {
             </Link>
           </p>
         </section>
+
+        <CtaSection
+          id="next-title"
+          heading="Be part of what comes next"
+          subline="Support the work, bring it to your campus or company, or join one of the two wings."
+          actions={[
+            { label: "Support our work", href: "/support", style: "gold" },
+            { label: "Partner with us", href: "/partner", style: "outline" },
+          ]}
+        />
       </main>
       <Footer />
     </div>

@@ -36,10 +36,11 @@ export default function Home() {
         <CtaSection
           id="help-title"
           heading="Help grow AI talent in Uttar Pradesh"
+          subline="From ₹100 a month, or once. Every contribution gets a receipt."
           actions={[
-            { label: "Support our work", href: "/support", style: "primary" },
+            { label: "Support our work", href: "/support", style: "gold" },
             { label: "Partner with us", href: "/partner", style: "outline" },
-            { label: "Join the community", href: "/join", style: "community" },
+            { label: "Join the community", href: "/join", style: "outline" },
           ]}
         />
       </main>

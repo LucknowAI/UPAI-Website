@@ -18,7 +18,7 @@ export default function OrganisationsStrip() {
           ))}
         </ul>
         <p className="mt-5 text-[15px]">
-          <Link href="/partner" className="text-white underline underline-offset-4 hover:text-community">
+          <Link href="/partner" className="text-labs-light underline underline-offset-4 hover:text-white">
             All partners, and how to work with us
           </Link>
         </p>

@@ -8,10 +8,10 @@ export default function StatsSection() {
   const hackathons = past.filter((e) => hasType(e, "hackathon")).length;
 
   const stats = [
-    { value: "5,000+", label: "members in AI Community Lucknow" },
-    { value: String(past.length), label: "events since November 2023" },
-    { value: String(hackathons), label: "hackathons" },
-    { value: String(projects.length), label: "open-source projects" },
+    { value: "5,000+", label: "members in AI Community Lucknow", tone: "border-community text-community" },
+    { value: String(past.length), label: "events since November 2023", tone: "border-[#3a3a3a] text-white" },
+    { value: String(hackathons), label: "hackathons", tone: "border-[#3a3a3a] text-white" },
+    { value: String(projects.length), label: "open-source projects", tone: "border-labs-light text-labs-light" },
   ];
 
   return (
@@ -22,9 +22,9 @@ export default function StatsSection() {
         </h2>
         <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex min-w-0 flex-col-reverse gap-1.5 border-l border-[#3a3a3a] pl-5">
+            <div key={stat.label} className={`flex min-w-0 flex-col-reverse gap-1.5 border-l pl-5 ${stat.tone}`}>
               <dt className="text-[15px] text-white/70">{stat.label}</dt>
-              <dd className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-[56px] md:leading-none">
+              <dd className="font-display text-4xl font-bold tracking-tight sm:text-5xl md:text-[56px] md:leading-none">
                 {stat.value}
               </dd>
             </div>

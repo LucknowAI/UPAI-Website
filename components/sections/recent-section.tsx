@@ -47,7 +47,7 @@ export default function RecentSection() {
           })}
         </ul>
         <p className="mt-6 text-[15px]">
-          <Link href="/events" className="text-white underline underline-offset-4 hover:text-community">
+          <Link href="/events" className="text-labs-light underline underline-offset-4 hover:text-white">
             All {total} events
           </Link>
         </p>

@@ -5,7 +5,7 @@ import { HexMark } from "@/components/ui/hex";
 import { chapter, communities } from "@/content/communities";
 import { partnerCommunities } from "@/content/partners";
 
-const link = "text-white underline underline-offset-4 hover:text-community";
+const link = "text-labs-light underline underline-offset-4 hover:text-white";
 
 // Home: UPAI Labs grows city by city. Each chapter has a community wing and a
 // research and development wing; partner communities are independent groups
