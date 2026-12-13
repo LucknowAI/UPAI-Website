@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function RefundPolicyPage() {
   return (
-    <LegalPage title="Cancellation and refunds" updated="5 December 2026">
+    <LegalPage title="Cancellation and refunds" updated="14 December 2026">
       <p>
         Donations to UPAI Labs Foundation are voluntary and are not normally refunded. We do refund
         a payment in the cases below.
@@ -42,8 +42,8 @@ export default function RefundPolicyPage() {
 
       <Section title="Events">
         <p>
-          Our community events are free. If we ever run a paid event, its page will set out its own
-          refund terms.
+          Most of our community events are free. When an in-person event has a ticket, its page sets
+          out the refund terms.
         </p>
       </Section>
     </LegalPage>

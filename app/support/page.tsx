@@ -15,7 +15,7 @@ export const revalidate = 43200;
 export const metadata: Metadata = {
   title: "Support us | UPAI Labs",
   description:
-    "Support UPAI Labs Foundation, a Section 8 not-for-profit that runs free AI and technology events, open-source projects, AI research and mentorship in Uttar Pradesh.",
+    "Support UPAI Labs Foundation, a Section 8 not-for-profit that runs community AI and technology events, open-source projects, AI research and mentorship in Uttar Pradesh.",
   alternates: { canonical: "/support" },
 };
 
@@ -40,8 +40,9 @@ export default function SupportPage() {
             <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-6xl">Support our work</h1>
             <p className="mt-6 text-lg leading-relaxed text-white/75 md:text-xl">
               {organisation.legalName} is a Section 8 not-for-profit in Lucknow. Your support keeps
-              our community events free and helps students and early-career engineers in Uttar
-              Pradesh learn and build in AI and technology, and do AI research.
+              most of our community events free and tickets low for the bigger in-person ones, and
+              helps students and early-career engineers in Uttar Pradesh learn and build in AI and
+              technology, and do AI research.
             </p>
           </header>
 

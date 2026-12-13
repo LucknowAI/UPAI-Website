@@ -12,7 +12,7 @@ const PAGES: Record<string, string> = {
   "/events": "2026-12-13",
   "/partner": "2026-12-13",
   "/join": "2026-12-14",
-  "/support": "2026-12-13",
+  "/support": "2026-12-14",
   "/governance": "2026-12-13",
   "/research": "2026-12-13",
   "/projects": "2026-12-13",
@@ -20,8 +20,8 @@ const PAGES: Record<string, string> = {
   "/contact_us": "2026-12-05",
   "/privacy": "2026-12-05",
   "/terms": "2026-12-05",
-  "/refund-policy": "2026-12-05",
-  "/shipping-policy": "2026-12-05",
+  "/refund-policy": "2026-12-14",
+  "/shipping-policy": "2026-12-14",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
