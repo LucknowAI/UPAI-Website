@@ -3,6 +3,7 @@ import { CalendarDays } from "lucide-react";
 import {
   type EventItem,
   TYPE_LABELS,
+  eventTypes,
   eventUrl,
   formatEventDate,
   pastEvents,
@@ -17,6 +18,16 @@ function EventTitle({ event }: { event: EventItem }) {
     </a>
   ) : (
     <>{event.title}</>
+  );
+}
+
+function TypeBadges({ event }: { event: EventItem }) {
+  return (
+    <>
+      {eventTypes(event).map((type) => (
+        <TypeBadge key={type} type={type} />
+      ))}
+    </>
   );
 }
 
@@ -126,7 +137,7 @@ export default function EventsSection({ variant = "home" }: { variant?: "home" |
                   <span className="text-gray-400 text-sm md:w-40 shrink-0">{formatEventDate(e.date)}</span>
                   <span className="text-white">
                     <EventTitle event={e} />
-                    <TypeBadge type={e.type} />
+                    <TypeBadges event={e} />
                   </span>
                 </li>
               ))}
@@ -160,7 +171,7 @@ export default function EventsSection({ variant = "home" }: { variant?: "home" |
                         </td>
                         <td className="px-4 py-3 text-white">
                           <EventTitle event={e} />
-                          <TypeBadge type={e.type} />
+                          <TypeBadges event={e} />
                           {e.venue && <div className="text-gray-400 text-xs mt-1">{e.venue}</div>}
                           {e.note && <div className="text-gray-400 text-xs mt-1">{e.note}</div>}
                         </td>

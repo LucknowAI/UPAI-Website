@@ -1,13 +1,13 @@
 import data from "@/content/events.json";
 
 // Events come from content/events.json, a copy of the Lucknow AI Labs events
-// list (lucknowai.github.io/_data/events.yml). Refresh it with
-// `npm run sync:events`. Phase 2 merges both sites onto one source.
+// list (lucknowai.github.io/_data/events.yml). Edit events there only: every
+// build copies the latest list (scripts/sync-events.mjs), so both sites match.
 
 export type EventItem = {
   date: string; // "YYYY-MM-DD"
   title: string;
-  type: string;
+  type: string | string[]; // one type, or several (e.g. a workshop with a hackathon)
   format?: string;
   venue?: string;
   organisers: string;
@@ -29,6 +29,15 @@ export const TYPE_LABELS: Record<string, string> = {
   talk: "Talks",
   ama: "AMA",
 };
+
+/** An event's types as a list. */
+export function eventTypes(e: EventItem): string[] {
+  return Array.isArray(e.type) ? e.type : [e.type];
+}
+
+export function hasType(e: EventItem, type: string): boolean {
+  return eventTypes(e).includes(type);
+}
 
 export const allEvents: EventItem[] = (data as EventItem[]).filter(
   (e) => e.status !== "unconfirmed"

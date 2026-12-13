@@ -1,11 +1,11 @@
 import { projects } from "@/content/projects";
-import { pastEvents } from "@/lib/events";
+import { hasType, pastEvents } from "@/lib/events";
 
 // Numbers are calculated from the content files, so they always match what the
 // site actually lists. The member count is AI Community Lucknow's figure on Commudle.
 export default function StatsSection() {
   const past = pastEvents();
-  const hackathons = past.filter((e) => e.type === "hackathon").length;
+  const hackathons = past.filter((e) => hasType(e, "hackathon")).length;
 
   const stats = [
     { value: "5,000+", label: "Members in AI Community Lucknow" },
