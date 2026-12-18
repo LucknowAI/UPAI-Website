@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
@@ -7,12 +8,12 @@ import { HexMark } from "@/components/ui/hex";
 import { communities, membersAsOf } from "@/content/communities";
 import { joinWings, otherWays, type JoinLink, type JoinWing } from "@/content/join";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Join us | UPAI Labs",
   description:
     "Join AI Community Lucknow for events and workshops, or Lucknow AI Labs to build, do research and find a mentor. Every channel for both wings of the UPAI Labs Lucknow chapter.",
-  alternates: { canonical: "/join" },
-};
+  path: "/join",
+});
 
 const link = "text-labs-light underline underline-offset-4 hover:text-white";
 

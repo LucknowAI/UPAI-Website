@@ -1,11 +1,13 @@
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import LegalPage, { EmailLink, Section } from "@/components/legal-page";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Shipping and delivery | UPAI Labs",
-  description: "UPAI Labs Foundation does not sell or ship physical goods.",
-  alternates: { canonical: "/shipping-policy" },
-};
+  description:
+    "UPAI Labs Foundation does not sell or ship physical goods.",
+  path: "/shipping-policy",
+});
 
 export default function ShippingPolicyPage() {
   return (

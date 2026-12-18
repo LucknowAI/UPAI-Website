@@ -1,11 +1,13 @@
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import LegalPage, { EmailLink, Section } from "@/components/legal-page";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacy | UPAI Labs",
-  description: "What UPAI Labs Foundation does with the details you share through this website.",
-  alternates: { canonical: "/privacy" },
-};
+  description:
+    "What UPAI Labs Foundation does with the details you share through this website.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

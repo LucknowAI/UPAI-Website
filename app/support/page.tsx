@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import RazorpayButton from "@/components/razorpay-button";
@@ -13,12 +14,12 @@ import { pastEvents } from "@/lib/events";
 // Rebuild at most twice a day so the numbers stay current.
 export const revalidate = 43200;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Support us | UPAI Labs",
   description:
     "Support UPAI Labs Foundation, a Section 8 not-for-profit that runs community AI and technology events, open-source projects, AI research and mentorship in Uttar Pradesh.",
-  alternates: { canonical: "/support" },
-};
+  path: "/support",
+});
 
 const assurances = [
   "Every rupee goes to the work: as a Section 8 company we can't pay profits to anyone",
