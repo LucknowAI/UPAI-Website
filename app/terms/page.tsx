@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import LegalPage, { EmailLink, Section, WhoWeAre } from "@/components/legal-page";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Terms of use | UPAI Labs",
-  description: "Terms for using upailabs.org and for donating to UPAI Labs Foundation.",
-  alternates: { canonical: "/terms" },
-};
+  description:
+    "Terms for using upailabs.org and for donating to UPAI Labs Foundation.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

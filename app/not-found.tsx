@@ -5,7 +5,9 @@ import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
   title: "Page not found | UPAI Labs",
-  robots: { index: false },
+  // Next.js adds noindex to this page itself.
+  // Not the home page: without this the layout's canonical ("/") would apply.
+  alternates: { canonical: null },
 };
 
 export default function NotFound() {

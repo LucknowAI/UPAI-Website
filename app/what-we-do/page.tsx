@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
@@ -10,12 +11,12 @@ import { communities, membersAsOf } from "@/content/communities";
 import { partnerCommunities } from "@/content/partners";
 import { projects } from "@/content/projects";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "What we do | UPAI Labs",
   description:
     "How UPAI Labs works: a community wing that opens the door to AI and technology, and a research and development wing for AI research, open source and mentorship, city by city across Uttar Pradesh.",
-  alternates: { canonical: "/what-we-do" },
-};
+  path: "/what-we-do",
+});
 
 const path = [
   {

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import OrganisedMap from "@/components/sections/organised-map";
@@ -14,12 +15,12 @@ import { pastEvents } from "@/lib/events";
 // Rebuild at most twice a day so the numbers in the timeline stay current.
 export const revalidate = 43200;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About | UPAI Labs",
   description:
     "About UPAI Labs Foundation, a Section 8 not-for-profit in Lucknow: how it started, its mission, how it is organised in city chapters with two wings, and who runs it.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const section = "border-t border-white/10";
 const inner = "container py-14 md:py-16";

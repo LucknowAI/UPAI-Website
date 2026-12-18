@@ -8,16 +8,17 @@ import CtaSection from "@/components/sections/cta-section";
 import Footer from "@/components/footer";
 import StructuredData from "./structured-data";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 
 // Rebuild at most twice a day so the event count stays current.
 export const revalidate = 43200;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "UPAI Labs Foundation | AI talent and research in Uttar Pradesh",
   description:
     "UPAI Labs Foundation is a Section 8 not-for-profit building AI and technology talent, open source and research in Uttar Pradesh, city by city, starting with Lucknow.",
-  alternates: { canonical: "/" },
-};
+  path: "/",
+});
 
 // The home page introduces and routes: who we are, the numbers, how we are
 // organised, the latest work, who we work with and how to help. Everything

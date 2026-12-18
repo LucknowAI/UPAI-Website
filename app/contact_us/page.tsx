@@ -2,13 +2,14 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import ContactSection from "@/components/sections/contact-section";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact | UPAI Labs",
   description:
     "Get in touch with UPAI Labs about partnerships, sponsorship, volunteering, research or anything else.",
-  alternates: { canonical: "/contact_us" },
-}
+  path: "/contact_us",
+});
 
 export default function ContactUsPage() {
   return (

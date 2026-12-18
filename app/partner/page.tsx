@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import CtaSection from "@/components/sections/cta-section";
@@ -9,12 +10,12 @@ import { organisations, partnerCommunities } from "@/content/partners";
 import { organisation } from "@/content/organisation";
 import { PARTNER_CONTACT as CONVERSATION, partnerSteps as steps, partnerWays as ways } from "@/content/partner";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Partner with us | UPAI Labs",
   description:
     "Work with UPAI Labs: host a session on your campus, co-run an event or hackathon, sponsor a programme, collaborate on research, or start a chapter in your city in Uttar Pradesh.",
-  alternates: { canonical: "/partner" },
-};
+  path: "/partner",
+});
 
 export default function PartnerPage() {
   return (

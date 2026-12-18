@@ -2,6 +2,7 @@ import Navbar from "@/components/navbar";
 import ProjectsSection from "@/components/sections/projects-section";
 import Footer from "@/components/footer";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { projects } from "@/content/projects";
 
 // The project list as schema.org data, for search engines and AI tools.
@@ -23,12 +24,12 @@ const projectsSchema = {
   })),
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Projects | UPAI Labs",
   description:
     "Open-source projects built by the UPAI Labs and Lucknow AI Labs community, including NAWAB AI, Loki LLM and the Awadhi language project.",
-  alternates: { canonical: "/projects" },
-}
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

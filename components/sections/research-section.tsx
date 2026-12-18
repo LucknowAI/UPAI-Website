@@ -82,7 +82,7 @@ export default function ResearchSection() {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="-m-3 inline-flex h-11 w-11 items-center justify-center text-gray-400 hover:text-white transition-colors"
                     aria-label={`Open ${project.title}`}
                   >
                     <ExternalLink className="w-5 h-5" />
