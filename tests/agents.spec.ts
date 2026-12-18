@@ -17,7 +17,7 @@ test("llms.txt is served as text with links", async ({ request }) => {
   expect(res.headers()["content-type"]).toContain("text/plain");
   const body = await res.text();
   expect(body.startsWith("# UPAI Labs")).toBe(true);
-  expect(body).not.toContain("—");
+  expect(body, "em dashes are not allowed in copy").not.toContain("\u2014");
 });
 
 test("Markdown versions: .md URLs and Accept negotiation", async ({ request }) => {
