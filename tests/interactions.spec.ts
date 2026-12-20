@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { isContactCategory } from "../lib/contact";
 
 test.describe("phone only", () => {
   test.skip(({ isMobile }) => !isMobile, "phone layout");
@@ -76,6 +77,18 @@ test("contact API rejects bad input", async ({ request }) => {
   expect(empty.status()).toBe(400);
   const badEmail = await request.post("/api/contact", { data: { name: "Test", email: "nope", message: "hello there" } });
   expect(badEmail.status()).toBe(400);
+  // Valid JSON that is not an object used to crash the route with a 500.
+  for (const body of ["null", "[]", '"text"', "42"]) {
+    const res = await request.post("/api/contact", { data: body, headers: { "Content-Type": "application/json" } });
+    expect(res.status(), `body ${body}`).toBe(400);
+  }
+});
+
+test("contact topics accept only the listed categories", () => {
+  expect(isContactCategory("partnership")).toBe(true);
+  for (const value of ["toString", "__proto__", "constructor", "", null, 1]) {
+    expect(isContactCategory(value), String(value)).toBe(false);
+  }
 });
 
 test("keyboard users see where focus is", async ({ page, isMobile }) => {

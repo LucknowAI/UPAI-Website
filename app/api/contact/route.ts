@@ -4,7 +4,7 @@ import {
   CONTACT_CATEGORIES as CATEGORIES,
   CONTACT_EMAIL as FALLBACK_EMAIL,
   CONTACT_LIMITS as LIMITS,
-  type ContactCategory as Category,
+  isContactCategory,
 } from "@/lib/contact";
 
 // Contact form endpoint.
@@ -87,13 +87,21 @@ const oneLine = (value: unknown) =>
 
 const badRequest = (error: string) => NextResponse.json({ error }, { status: 400 });
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const count = (n: number) => n.toLocaleString("en-IN");
+
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
+  let body: unknown;
   try {
     body = await request.json();
   } catch {
     return badRequest("Invalid request.");
   }
+  // Valid JSON is not always an object: null, a list or a string would
+  // otherwise throw below and answer with a 500.
+  if (!isRecord(body)) return badRequest("Invalid request.");
 
   // Honeypot: a field people never see. Bots that fill it get a normal-looking
   // success response and nothing is sent.
@@ -104,19 +112,18 @@ export async function POST(request: Request) {
   const name = oneLine(body.name);
   const email = oneLine(body.email).toLowerCase();
   const message = String(body.message ?? "").replace(/\r\n?/g, "\n").trim();
-  const category: Category =
-    typeof body.category === "string" && body.category in CATEGORIES
-      ? (body.category as Category)
-      : "general";
+  const category = isContactCategory(body.category) ? body.category : "general";
 
   if (!name || name.length > LIMITS.name) {
-    return badRequest("Please enter your name (up to 100 characters).");
+    return badRequest(`Please enter your name (up to ${count(LIMITS.name)} characters).`);
   }
   if (email.length > LIMITS.email || !EMAIL_RE.test(email)) {
     return badRequest("Please enter a valid email address.");
   }
   if (message.length < LIMITS.minMessage || message.length > LIMITS.message) {
-    return badRequest("Please write a message between 10 and 5,000 characters.");
+    return badRequest(
+      `Please write a message between ${count(LIMITS.minMessage)} and ${count(LIMITS.message)} characters.`
+    );
   }
 
   if (
