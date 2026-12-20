@@ -10,7 +10,7 @@ export const revalidate = 43200;
 export const metadata: Metadata = pageMeta({
   title: "Events | UPAI Labs",
   description:
-    "Upcoming and past UPAI Labs and Lucknow AI Labs events: meetups, workshops, study jams, paper reading sessions, summits and hackathons since November 2023.",
+    "Meetups, workshops, study jams, paper reading sessions, summits and hackathons run by AI Community Lucknow and Lucknow AI Labs, the two wings of UPAI Labs, since November 2023.",
   path: "/events",
 });
 

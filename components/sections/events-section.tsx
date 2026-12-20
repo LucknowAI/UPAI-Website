@@ -99,8 +99,8 @@ export default function EventsSection({ variant = "home" }: { variant?: "home" |
             {past.length} events since November 2023
           </Heading>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-white/75">
-            Meetups, workshops, study jams, paper reading sessions, summits and hackathons in
-            Lucknow, run by AI Community Lucknow and Lucknow AI Labs, often together with GDG
+            Meetups, workshops, study jams, paper reading sessions, summits and hackathons, most of
+            them in Lucknow, run by AI Community Lucknow and Lucknow AI Labs, often together with GDG
             Lucknow, CIC Lucknow and colleges across the city.
           </p>
         </div>
