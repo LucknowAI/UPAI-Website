@@ -1,15 +1,17 @@
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import LegalPage, { EmailLink, Section } from "@/components/legal-page";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacy | UPAI Labs",
-  description: "What UPAI Labs Foundation does with the details you share through this website.",
-  alternates: { canonical: "/privacy" },
-};
+  description:
+    "What UPAI Labs Foundation does with the details you share through this website.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy" updated="5 December 2026">
+    <LegalPage title="Privacy" updated="21 December 2026">
       <p>
         This page explains what UPAI Labs Foundation does with the details you share through
         upailabs.org.
@@ -49,7 +51,9 @@ export default function PrivacyPage() {
 
       <Section title="Other websites">
         <p>
-          Payments go through Razorpay. Event registrations happen on Commudle, and some links lead
+          Payments go through Razorpay. Its payment button on the Support page loads from Razorpay
+          when you open that page, so Razorpay receives the usual details of a web visit, such as
+          your IP address and browser. Event registrations happen on Commudle, and some links lead
           to WhatsApp, Discord, GitHub and YouTube. Each of these has its own privacy policy.
         </p>
       </Section>

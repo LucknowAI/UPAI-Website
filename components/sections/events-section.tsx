@@ -99,8 +99,8 @@ export default function EventsSection({ variant = "home" }: { variant?: "home" |
             {past.length} events since November 2023
           </Heading>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-white/75">
-            Meetups, workshops, study jams, paper reading sessions, summits and hackathons in
-            Lucknow, run by AI Community Lucknow and Lucknow AI Labs, often together with GDG
+            Meetups, workshops, study jams, paper reading sessions, summits and hackathons, most of
+            them in Lucknow, run by AI Community Lucknow and Lucknow AI Labs, often together with GDG
             Lucknow, CIC Lucknow and colleges across the city.
           </p>
         </div>
@@ -151,27 +151,31 @@ export default function EventsSection({ variant = "home" }: { variant?: "home" |
             <div key={year} className="mt-12">
               <h2 className="text-2xl font-bold mb-4">{year}</h2>
               <div className="overflow-x-auto rounded-2xl border border-white/10">
-                <table className="w-full text-sm">
-                  <thead className="bg-[#111] text-left text-gray-400">
+                {/* On phones each row stacks into a card; from sm up it is a normal table. */}
+                <table className="block w-full text-sm sm:table">
+                  <thead className="hidden bg-[#111] text-left text-gray-400 sm:table-header-group">
                     <tr>
                       <th className="px-4 py-3 font-medium">Date</th>
                       <th className="px-4 py-3 font-medium">Event</th>
                       <th className="px-4 py-3 font-medium">Organised by</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/10">
+                  <tbody className="block divide-y divide-white/10 sm:table-row-group">
                     {byYear[year].map((e) => (
-                      <tr key={e.date + e.title} className="align-top">
-                        <td className="px-4 py-3 whitespace-nowrap text-gray-400">
+                      <tr key={e.date + e.title} className="block px-4 py-4 align-top sm:table-row sm:p-0">
+                        <td className="block whitespace-nowrap text-gray-400 sm:table-cell sm:px-4 sm:py-3">
                           {formatEventDate(e.date).replace(/ \d{4}$/, "")}
                         </td>
-                        <td className="px-4 py-3 text-white">
+                        <td className="block pt-1 text-white sm:table-cell sm:px-4 sm:py-3">
                           <EventTitle event={e} />
                           <TypeBadges event={e} />
                           {e.venue && <div className="text-gray-400 text-xs mt-1">{e.venue}</div>}
                           {e.note && <div className="text-gray-400 text-xs mt-1">{e.note}</div>}
                         </td>
-                        <td className="px-4 py-3 text-gray-400">{e.organisers}</td>
+                        <td className="block pt-2 text-gray-400 sm:table-cell sm:px-4 sm:py-3">
+                          <span className="sm:hidden">Organised by </span>
+                          {e.organisers}
+                        </td>
                       </tr>
                     ))}
                   </tbody>

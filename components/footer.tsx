@@ -53,7 +53,8 @@ const TONE: Record<string, string> = {
 }
 
 function FooterItem({ link }: { link: FooterLink }) {
-  const className = `inline-flex items-center gap-0.5 transition-colors ${TONE[link.tone ?? "plain"]}`
+  // min-h-[44px] gives each link a 44px tap area on phones; desktop keeps the tight list.
+  const className = `inline-flex min-h-[44px] items-center gap-0.5 transition-colors sm:min-h-0 ${TONE[link.tone ?? "plain"]}`
   if (link.href.startsWith("http")) {
     return (
       <a href={link.href} target="_blank" rel="noopener noreferrer" className={className}>
@@ -98,7 +99,7 @@ export default function Footer() {
               A Section 8 not-for-profit building AI and technology talent, open source and research in Uttar
               Pradesh.
             </p>
-            <Link href="/join" className="self-start text-sm underline underline-offset-4 hover:text-community">
+            <Link href="/join" className="inline-flex min-h-[44px] items-center self-start text-sm underline underline-offset-4 hover:text-community sm:min-h-0">
               Follow and join our communities
             </Link>
           </div>
@@ -106,7 +107,7 @@ export default function Footer() {
           {COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title} className="flex flex-col gap-2.5 text-sm">
               <h2 className="mb-1 text-sm font-semibold text-white">{column.title}</h2>
-              <ul className="flex flex-col gap-2.5">
+              <ul className="flex flex-col sm:gap-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
                     <FooterItem link={link} />
@@ -125,7 +126,7 @@ export default function Footer() {
                 </span>
               ))}
             </address>
-            <a href={`mailto:${organisation.email}`} className="text-white/70 hover:text-white">
+            <a href={`mailto:${organisation.email}`} className="inline-flex min-h-[44px] items-center text-white/70 hover:text-white sm:min-h-0">
               {organisation.email}
             </a>
             {organisation.phone && (
@@ -140,9 +141,9 @@ export default function Footer() {
           <p>
             © 2025-{new Date().getFullYear()} {organisation.legalName}, a {organisation.type}. CIN {organisation.cin}.
           </p>
-          <nav aria-label="Policies" className="flex flex-wrap gap-x-[18px] gap-y-2">
+          <nav aria-label="Policies" className="flex flex-wrap gap-x-[18px] sm:gap-y-2">
             {POLICY_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="underline underline-offset-4 hover:text-white">
+              <Link key={link.href} href={link.href} className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-white sm:min-h-0">
                 {link.label}
               </Link>
             ))}

@@ -49,16 +49,17 @@ export default function ProjectsSection() {
                     href={project.repo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-white hover:text-secondary transition-colors"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-white hover:text-secondary transition-colors"
+                    aria-label={`Code for ${project.name} on GitHub`}
                   >
-                    <Github className="w-4 h-4" /> Code
+                    <Github className="w-4 h-4" aria-hidden="true" /> Code
                   </Link>
                   {project.live && (
                     <Link
                       href={project.live.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-white hover:text-secondary transition-colors"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-white hover:text-secondary transition-colors"
                     >
                       <ExternalLink className="w-4 h-4" /> {project.live.label}
                     </Link>

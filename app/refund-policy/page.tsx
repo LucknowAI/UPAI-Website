@@ -1,11 +1,13 @@
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import LegalPage, { EmailLink, Section } from "@/components/legal-page";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Cancellation and refunds | UPAI Labs",
-  description: "When UPAI Labs Foundation refunds a donation and how to cancel monthly giving.",
-  alternates: { canonical: "/refund-policy" },
-};
+  description:
+    "When UPAI Labs Foundation refunds a donation and how to cancel monthly giving.",
+  path: "/refund-policy",
+});
 
 export default function RefundPolicyPage() {
   return (

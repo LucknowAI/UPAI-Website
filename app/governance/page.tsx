@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
@@ -7,12 +8,12 @@ import { organisation } from "@/content/organisation";
 import { directors } from "@/content/people";
 import { documentsOnRequest as documents, incorporated, legalForm, registrations as status } from "@/content/governance";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Governance and transparency | UPAI Labs",
   description:
     "How UPAI Labs Foundation is registered, its tax and compliance status, how money is handled, documents available on request and who to contact with a query or grievance.",
-  alternates: { canonical: "/governance" },
-};
+  path: "/governance",
+});
 
 const registration: [string, string][] = [
   ["Legal name", organisation.legalName],
@@ -70,8 +71,9 @@ export default function GovernancePage() {
             </h2>
             {/* Focusable so keyboard users can scroll the table on a phone. */}
             <div tabIndex={0} role="region" aria-label="Table of registrations and their status" className="mt-6 overflow-x-auto rounded-2xl border border-white/10">
-              <table className="w-full text-left text-[15px]">
-                <thead className="bg-[#111] text-white/65">
+              {/* On phones each row stacks into a card; from sm up it is a normal table. */}
+              <table className="block w-full text-left text-[15px] sm:table">
+                <thead className="hidden bg-[#111] text-white/65 sm:table-header-group">
                   <tr>
                     <th scope="col" className="w-[22%] px-5 py-3 font-medium">
                       Registration
@@ -84,14 +86,14 @@ export default function GovernancePage() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/10">
+                <tbody className="block divide-y divide-white/10 sm:table-row-group">
                   {status.map((row) => (
-                    <tr key={row.name} className="align-top">
-                      <th scope="row" className="px-5 py-4 font-semibold text-white">
+                    <tr key={row.name} className="block px-5 py-4 align-top sm:table-row sm:p-0">
+                      <th scope="row" className="block font-semibold text-white sm:table-cell sm:px-5 sm:py-4">
                         {row.name}
                       </th>
-                      <td className="px-5 py-4 text-white/80">{row.allows}</td>
-                      <td className={`px-5 py-4 ${row.pending ? "text-community" : "text-white/80"}`}>{row.status}</td>
+                      <td className="block pt-1 text-white/80 sm:table-cell sm:px-5 sm:py-4">{row.allows}</td>
+                      <td className={`block pt-2 sm:table-cell sm:px-5 sm:py-4 ${row.pending ? "text-community" : "text-white/80"}`}>{row.status}</td>
                     </tr>
                   ))}
                 </tbody>
