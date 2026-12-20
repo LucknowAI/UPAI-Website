@@ -1,5 +1,5 @@
 // Markdown versions of the main pages, for AI agents.
-// Reached as /index.md, /about.md, ... (rewrites in next.config.js), or by asking
+// Reached as /index.md, /about.md, ... (rewrites in next.config.ts), or by asking
 // for a page with "Accept: text/markdown" (middleware.ts).
 import { pageMarkdown } from "@/lib/agent-content";
 import { isMarkdownPath, SITE_URL } from "@/lib/site-pages";
