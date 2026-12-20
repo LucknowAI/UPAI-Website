@@ -1,6 +1,6 @@
 "use client";
 
-import data from "@/Data/faqdata.json";
+import data from "@/content/faqs.json";
 import {
   Accordion,
   AccordionContent,
@@ -8,7 +8,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-// Questions live in Data/faqdata.json. Answers are a string or a list of paragraphs.
+// Questions live in content/faqs.json. Answers are a string or a list of paragraphs.
 export default function FAQs() {
   return (
     <Accordion type="multiple" className="w-full space-y-3">

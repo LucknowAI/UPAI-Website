@@ -3,7 +3,7 @@ import FAQs from "@/components/faq";
 import Footer from "@/components/footer";
 import { Metadata } from "next";
 import { pageMeta } from "@/lib/page-meta";
-import faqs from "@/Data/faqdata.json";
+import faqs from "@/content/faqs.json";
 
 // The same questions as schema.org FAQPage, for search engines and AI tools.
 const faqSchema = {

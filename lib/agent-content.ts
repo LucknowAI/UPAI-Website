@@ -10,7 +10,7 @@ import { notes as supportNotes, outcomes as supportOutcomes, support, uses as su
 import { PARTNER_CONTACT, partnerSteps, partnerWays } from "@/content/partner";
 import { joinWings, otherWays } from "@/content/join";
 import { documentsOnRequest, incorporated, legalForm, registrations } from "@/content/governance";
-import faqs from "@/Data/faqdata.json";
+import faqs from "@/content/faqs.json";
 import {
   allEvents,
   eventTypes,

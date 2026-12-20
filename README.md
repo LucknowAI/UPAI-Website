@@ -39,7 +39,7 @@ On Hostinger the same variables are set in hPanel: Websites → upailabs.org →
 | `content/events.json` | **All events** (copied from the Lucknow AI Labs site, see below) |
 | `content/projects.ts` | Open-source projects |
 | `content/partners.ts` | Partner logos (only with the partner's agreement) |
-| `Data/faqdata.json` | FAQs |
+| `content/faqs.json` | FAQs |
 | `lib/events.ts`, `lib/contact.ts` | Helpers shared by pages and the API |
 | `public/` | Images. Compress photos to about 1600 px wide before adding them. |
 
