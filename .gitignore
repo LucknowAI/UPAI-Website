@@ -46,3 +46,7 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# iCloud Drive conflict copies ("name 2.ts"). The repo sits in a synced folder.
+* 2
+* 2.*
