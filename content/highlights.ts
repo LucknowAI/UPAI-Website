@@ -20,6 +20,6 @@ export const highlights: Highlight[] = [
     date: "2026-09-26",
     when: "26 Sep 2026",
     title: "Hack-e-Awadh",
-    text: "About 120 submissions and 20 finalist teams.",
+    text: "615 applications from 238 teams, 120 idea submissions and 17 teams in the final round.",
   },
 ];

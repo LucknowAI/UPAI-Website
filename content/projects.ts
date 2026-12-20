@@ -30,7 +30,7 @@ export const projects: Project[] = [
   {
     name: "Awadhi language project",
     summary:
-      "Data and tools for Awadhi, a language with about 38 million speakers. The website tells the story of the language and asks speakers to record sentences for speech AI.",
+      "Data and tools for Awadhi, the mother tongue of about 3.85 million people in India (Census 2011). The website tells the story of the language and asks speakers to record sentences for speech AI.",
     repo: "https://github.com/LucknowAI/Awadhi",
     image: "/Project_Awadhi.jpg",
     live: { href: "https://awadhi-language.vercel.app/", label: "Visit the Awadhi website" },
