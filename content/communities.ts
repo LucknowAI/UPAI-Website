@@ -70,7 +70,7 @@ export const communities: Community[] = [
       },
       {
         title: "Indian languages",
-        text: "Data and tools for low-resource languages, starting with Awadhi and its 38 million speakers.",
+        text: "Data and tools for low-resource languages, starting with Awadhi.",
       },
       {
         title: "Mentorship",

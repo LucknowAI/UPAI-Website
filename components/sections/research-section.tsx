@@ -8,7 +8,7 @@ const researchProjects = [
   {
     title: "Awadhi language project",
     description:
-      "Awadhi has about 38 million speakers but very little data or software. We are collecting Awadhi text and speech and building speech-to-text for the language. If you speak Awadhi, you can help by recording sentences on the project website.",
+      "Awadhi is the mother tongue of about 3.85 million people in India (Census 2011), but it has very little data or software. We are collecting Awadhi text and speech and building speech-to-text for the language. If you speak Awadhi, you can help by recording sentences on the project website.",
     image: "/Project_Awadhi.jpg",
     link: "https://awadhi-language.vercel.app/",
     status: "Ongoing",
