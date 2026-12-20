@@ -1,13 +1,11 @@
 import { test, expect, type Page } from "@playwright/test";
+import { SITE_PAGES } from "../lib/site-pages";
 
 // Every page in the sitemap, on a phone and on a desktop: it loads, has one H1,
 // its own social preview, no errors from our own code, no sideways scrolling,
 // and alt text on every image.
 
-const PAGES = [
-  "/", "/about", "/what-we-do", "/events", "/partner", "/join", "/support", "/governance",
-  "/research", "/projects", "/faqs", "/contact_us", "/privacy", "/terms", "/refund-policy", "/shipping-policy",
-];
+const PAGES: string[] = SITE_PAGES.map((page) => page.path);
 
 test("the sitemap lists exactly the pages these tests cover", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();

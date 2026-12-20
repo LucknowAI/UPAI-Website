@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import localFont from "next/font/local"
 import "./globals.css"
 import WebMCP from "@/components/webmcp"
+import { SITE_URL } from "@/lib/site-pages"
 
 // Fonts are self-hosted, the same files the Lucknow AI Labs site uses:
 // Inter for text and Plus Jakarta Sans for headings (both SIL Open Font
@@ -34,7 +35,7 @@ const DESCRIPTION =
   "UPAI Labs Foundation is a Section 8 not-for-profit building AI and technology talent, open source and research in Uttar Pradesh, city by city, starting with Lucknow.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://upailabs.org"),
+  metadataBase: new URL(SITE_URL),
   title: "UPAI Labs Foundation | AI talent and research in Uttar Pradesh",
   description: DESCRIPTION,
   applicationName: "UPAI Labs",
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "UPAI Labs Foundation | AI talent and research in Uttar Pradesh",
     description: DESCRIPTION,
-    url: "https://upailabs.org",
+    url: SITE_URL,
     siteName: "UPAI Labs",
     locale: "en_IN",
     type: "website",

@@ -1,12 +1,12 @@
 import {
   eventsMarkdown,
   faqsMarkdown,
-  isPagePath,
   organisationMarkdown,
   pageMarkdown,
   projectsMarkdown,
 } from "@/lib/agent-content";
 import { communities } from "@/content/communities";
+import { isMarkdownPath } from "@/lib/site-pages";
 import { AGENT_TOOLS } from "@/lib/agent-tools";
 
 type Args = Record<string, unknown>;
@@ -37,7 +37,7 @@ export function runAgentTool(name: string, args: Args = {}): string {
       return faqsMarkdown(typeof args.query === "string" ? args.query.slice(0, 200) : undefined);
     case "get_page": {
       const path = args.path;
-      if (typeof path !== "string" || !isPagePath(path)) throw new ToolInputError("path must be one of the listed pages");
+      if (typeof path !== "string" || !isMarkdownPath(path)) throw new ToolInputError("path must be one of the listed pages");
       return pageMarkdown(path);
     }
   }

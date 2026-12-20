@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { MARKDOWN_PAGES, markdownUrl } from "../lib/site-pages";
 
 // What AI agents and crawlers rely on. Runs once (desktop project only).
 test.beforeEach(({ isMobile }) => test.skip(isMobile, "runs once, on desktop"));
@@ -60,4 +61,28 @@ test("security headers are set", async ({ request }) => {
   expect(h["x-frame-options"]).toBe("SAMEORIGIN");
   expect(h["referrer-policy"]).toBeTruthy();
   expect(h["x-powered-by"]).toBeUndefined();
+});
+
+test("every page with a Markdown version serves it three ways", async ({ request }) => {
+  for (const page of MARKDOWN_PAGES) {
+    const md = await request.get(markdownUrl(page.path));
+    expect(md.status(), markdownUrl(page.path)).toBe(200);
+    expect(md.headers()["content-type"], markdownUrl(page.path)).toContain("text/markdown");
+
+    const negotiated = await request.get(page.path, { headers: { Accept: "text/markdown" } });
+    expect(negotiated.headers()["content-type"], `${page.path} with Accept: text/markdown`).toContain("text/markdown");
+    expect(await negotiated.text()).toBe(await md.text());
+
+    const html = await request.get(page.path);
+    expect(html.headers()["content-type"], page.path).toContain("text/html");
+    expect(html.headers()["link"], `${page.path} Link header`).toContain(`<${markdownUrl(page.path)}>; rel="alternate"`);
+  }
+});
+
+test("pages without a Markdown version stay HTML-only", async ({ request }) => {
+  for (const path of ["/research", "/privacy"]) {
+    const res = await request.get(path, { headers: { Accept: "text/markdown" } });
+    expect(res.headers()["content-type"], path).toContain("text/html");
+  }
+  expect((await request.get("/research.md")).status()).toBe(404);
 });
