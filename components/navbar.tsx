@@ -28,6 +28,16 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  // While the mobile menu is open the page behind it does not scroll.
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [mobileMenuOpen])
+
   // Escape closes the mobile menu.
   useEffect(() => {
     if (!mobileMenuOpen) return
@@ -85,7 +95,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div id="mobile-menu" className="md:hidden bg-card/95 backdrop-blur-sm border-b border-white/10">
+        <div id="mobile-menu" className="md:hidden bg-card border-b border-white/10 shadow-2xl shadow-black">
           <nav aria-label="Main" className="container py-4 flex flex-col">
             {navItems.map((item) => (
               <Link

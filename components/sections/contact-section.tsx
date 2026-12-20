@@ -168,7 +168,7 @@ export default function ContactSection() {
           {/* Right Form Column */}
           <div className="bg-card/70 backdrop-blur-md rounded-lg p-8 border border-white/10 shadow-lg relative overflow-hidden">
             <div className="absolute inset-0 rounded-lg border border-white/10 z-10 hover:border-primary/50 transition-colors duration-300 pointer-events-none" />
-            <h3 className="text-xl font-semibold mb-4">Get in Touch</h3>
+            <h3 className="text-xl font-semibold mb-4">Write to us</h3>
 
             {status.kind === "sent" ? (
               <div role="status" className="space-y-4 relative z-20">
@@ -284,7 +284,7 @@ export default function ContactSection() {
                   className="w-full"
                   disabled={sending}
                 >
-                  {sending ? "Sending..." : "Send Message"}
+                  {sending ? "Sending..." : "Send message"}
                 </Button>
 
                 {status.kind === "error" && (

@@ -2,16 +2,17 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import EventsSection from "@/components/sections/events-section";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 
 // Rebuild at most twice a day so "upcoming" stays accurate without a new deploy.
 export const revalidate = 43200;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Events | UPAI Labs",
   description:
-    "Upcoming and past UPAI Labs and Lucknow AI Labs events: meetups, workshops, study jams, paper reading sessions, summits and hackathons since November 2023.",
-  alternates: { canonical: "/events" },
-};
+    "Meetups, workshops, study jams, paper reading sessions, summits and hackathons run by AI Community Lucknow and Lucknow AI Labs, the two wings of UPAI Labs, since November 2023.",
+  path: "/events",
+});
 
 export default function EventsPage() {
   return (

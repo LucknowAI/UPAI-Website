@@ -2,6 +2,7 @@ import Navbar from "@/components/navbar";
 import FAQs from "@/components/faq";
 import Footer from "@/components/footer";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import faqs from "@/Data/faqdata.json";
 
 // The same questions as schema.org FAQPage, for search engines and AI tools.
@@ -18,12 +19,12 @@ const faqSchema = {
   })),
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "FAQs | UPAI Labs",
   description:
     "Frequently asked questions about UPAI Labs, Lucknow AI Labs, events, partnerships and volunteering.",
-  alternates: { canonical: "/faqs" },
-}
+  path: "/faqs",
+});
 
 export default function FAQsPage() {
   return (
