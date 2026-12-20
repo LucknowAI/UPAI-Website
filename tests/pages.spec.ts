@@ -64,9 +64,12 @@ for (const path of PAGES) {
         await new Promise((r) => setTimeout(r, 40));
       }
     });
-    await page.waitForLoadState("networkidle").catch(() => {});
+    // Wait for every image to finish (load or fail), not for "network idle": the
+    // browser's own favicon fetch can keep CI's headless Chromium from ever
+    // going idle, and Playwright advises against networkidle for that reason.
+    await page.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15_000 });
     const broken = await page.evaluate(() =>
-      [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.currentSrc)
+      [...document.images].filter((i) => i.naturalWidth === 0).map((i) => i.currentSrc)
     );
     expect(broken, "images that failed to load").toEqual([]);
     expect(errors, "errors from our own code or files").toEqual([]);
