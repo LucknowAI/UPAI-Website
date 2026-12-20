@@ -43,7 +43,7 @@ export const communities: Community[] = [
       },
       {
         title: "Hackathons",
-        text: "From the 24-hour Hack to Crack in 2024 to Hack-e-Awadh, run with Lucknow AI Labs, which drew about 120 submissions in 2026.",
+        text: "From the 24-hour Hack to Crack in 2024 to Hack-e-Awadh, run with Lucknow AI Labs, which drew 615 applications and 120 idea submissions in 2026.",
       },
     ],
     members: "5,153",
