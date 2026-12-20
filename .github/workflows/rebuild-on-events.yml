@@ -1,0 +1,39 @@
+name: Rebuild when events change
+
+# Events are edited in the Lucknow AI Labs repo (_data/events.yml) and copied into
+# upailabs.org when it builds. This checks every 15 minutes and asks Hostinger to
+# rebuild the site when the events changed after its latest build.
+# Needs the HOSTINGER_API_TOKEN secret; see scripts/rebuild-on-events.mjs.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild now, even if the events have not changed
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebuild-on-events
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/rebuild-on-events.mjs ${{ inputs.force && '--force' || '' }}
+        env:
+          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}

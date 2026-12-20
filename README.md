@@ -61,13 +61,14 @@ The numbers on the home page (events, hackathons, projects) are calculated from 
 
 ## Updating events
 
-Events are kept in one list on the Lucknow AI Labs site (`_data/events.yml` in that repository). After adding an event there, copy it here:
+Events are kept in one list on the Lucknow AI Labs site (`_data/events.yml` in that repository). Edit them there only.
 
-```bash
-npm run sync:events     # downloads the list from GitHub into content/events.json
-```
+- Every build of this site copies the list first (`prebuild` runs `scripts/sync-events.mjs`). If GitHub cannot be reached, the build keeps the copy in `content/events.json`.
+- `.github/workflows/rebuild-on-events.yml` checks every 15 minutes and asks Hostinger to rebuild the site when the list changed after the latest build, so a new event is live within about 20 minutes. It waits 6 minutes after a change, because GitHub caches the file that long.
+- To rebuild at once: Actions, then **Rebuild when events change**, then **Run workflow** with "force" ticked.
+- To see the latest events locally: `npm run sync:events`.
 
-Commit the updated `content/events.json`. Pages with events refresh themselves at most every 12 hours, so the "upcoming" event stays correct between deploys.
+One-time setup: create an API token in hPanel (Account, then **API**) and save it in this repository as the secret `HOSTINGER_API_TOKEN` (Settings, then Secrets and variables, then Actions). Without it the workflow only prints a warning. The token can manage the whole Hostinger account, so keep it in this repository only.
 
 ## Deploying
 
@@ -75,6 +76,6 @@ Hostinger builds and deploys from GitHub. Merging into `main` publishes the site
 
 ## Security notes
 
-- The site runs on Next.js 15 and React 19. Hostinger needs Node.js 18.18 or newer (20 or 22 recommended).
+- The site runs on Next.js 15 and React 19, on Node.js 22 at Hostinger.
 - The image optimizer is on. SVG logos are served as they are (`unoptimized` on those images), since the optimizer does not handle SVG.
 - The contact form never emails the address a visitor types in, accepts plain email addresses only, and is rate limited.
