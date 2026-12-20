@@ -15,8 +15,8 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", "var(--font-inter-ext)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-jakarta)", "var(--font-inter)", "var(--font-inter-ext)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "var(--font-inter-rupee)", "var(--font-inter-ext)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-jakarta)", "var(--font-inter)", "var(--font-inter-rupee)", "var(--font-inter-ext)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
         // The two wings: gold for the community wing (AI Community Lucknow), blue for
