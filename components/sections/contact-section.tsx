@@ -9,6 +9,7 @@ import {
   CONTACT_CATEGORIES,
   CONTACT_EMAIL,
   CONTACT_LIMITS,
+  isContactCategory,
   type ContactCategory,
 } from "@/lib/contact";
 
@@ -44,9 +45,7 @@ export default function ContactSection() {
   // Links such as /contact_us?topic=partnership pre-select the topic.
   useEffect(() => {
     const topic = new URLSearchParams(window.location.search).get("topic");
-    if (topic && topic in CONTACT_CATEGORIES) {
-      setForm((prev) => ({ ...prev, category: topic as ContactCategory }));
-    }
+    if (isContactCategory(topic)) setForm((prev) => ({ ...prev, category: topic }));
   }, []);
 
   function onChange(

@@ -1,6 +1,5 @@
 import { organisation } from "@/content/organisation";
-
-const BASE = "https://upailabs.org";
+import { SITE_URL } from "@/lib/site-pages";
 
 // Organisation details for search engines and AI tools (schema.org JSON-LD).
 // Legal details come from content/organisation.ts so they stay in one place.
@@ -11,13 +10,13 @@ export default function StructuredData() {
       {
         // NGO is a kind of Organization; naming both helps tools that only look for Organization.
         "@type": ["Organization", "NGO"],
-        "@id": `${BASE}/#organization`,
+        "@id": `${SITE_URL}/#organization`,
         name: organisation.legalName,
         legalName: organisation.legalName,
         alternateName: ["UPAI Labs", "Uttar Pradesh AI Labs"],
-        url: BASE,
-        logo: `${BASE}/brand/upai-labs-foundation.png`,
-        image: `${BASE}/team.jpg`,
+        url: SITE_URL,
+        logo: `${SITE_URL}/brand/upai-labs-foundation.png`,
+        image: `${SITE_URL}/team.jpg`,
         description:
           "A Section 8 not-for-profit company building AI and technology talent, open source and research in Uttar Pradesh, city by city, starting with its Lucknow chapter: AI Community Lucknow and Lucknow AI Labs.",
         foundingDate: "2025-03-29",
@@ -53,19 +52,19 @@ export default function StructuredData() {
       },
       {
         "@type": "WebSite",
-        "@id": `${BASE}/#website`,
-        url: BASE,
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
         name: "UPAI Labs",
         inLanguage: "en-IN",
-        publisher: { "@id": `${BASE}/#organization` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
       },
       {
         "@type": "WebPage",
-        "@id": `${BASE}/#webpage`,
-        url: BASE,
+        "@id": `${SITE_URL}/#webpage`,
+        url: SITE_URL,
         name: "UPAI Labs Foundation | AI talent and research in Uttar Pradesh",
-        isPartOf: { "@id": `${BASE}/#website` },
-        about: { "@id": `${BASE}/#organization` },
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
         inLanguage: "en-IN",
       },
     ],

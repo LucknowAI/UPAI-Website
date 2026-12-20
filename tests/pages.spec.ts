@@ -1,13 +1,11 @@
 import { test, expect, type Page } from "@playwright/test";
+import { SITE_PAGES } from "../lib/site-pages";
 
 // Every page in the sitemap, on a phone and on a desktop: it loads, has one H1,
 // its own social preview, no errors from our own code, no sideways scrolling,
 // and alt text on every image.
 
-const PAGES = [
-  "/", "/about", "/what-we-do", "/events", "/partner", "/join", "/support", "/governance",
-  "/research", "/projects", "/faqs", "/contact_us", "/privacy", "/terms", "/refund-policy", "/shipping-policy",
-];
+const PAGES: string[] = SITE_PAGES.map((page) => page.path);
 
 test("the sitemap lists exactly the pages these tests cover", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
@@ -66,9 +64,13 @@ for (const path of PAGES) {
         await new Promise((r) => setTimeout(r, 40));
       }
     });
-    await page.waitForLoadState("networkidle").catch(() => {});
+    // Wait for every image to finish (load or fail) rather than for "network idle",
+    // which Playwright advises against. On failure this names the images still loading.
+    const loading = () =>
+      page.evaluate(() => [...document.images].filter((i) => !i.complete).map((i) => i.currentSrc || i.src));
+    await expect.poll(loading, { message: "images still loading", timeout: 15_000 }).toEqual([]);
     const broken = await page.evaluate(() =>
-      [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.currentSrc)
+      [...document.images].filter((i) => i.naturalWidth === 0).map((i) => i.currentSrc)
     );
     expect(broken, "images that failed to load").toEqual([]);
     expect(errors, "errors from our own code or files").toEqual([]);

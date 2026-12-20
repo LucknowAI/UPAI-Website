@@ -1,6 +1,7 @@
 // Read-only tools offered to AI agents, both by the MCP server at /mcp and to
 // in-browser agents through WebMCP. Definitions only: no content is imported
 // here, so the browser bundle stays small. lib/agent-tools-run.ts runs them.
+import { MARKDOWN_PATHS } from "@/lib/site-pages";
 
 export const MCP_SERVER = {
   name: "upailabs",
@@ -11,7 +12,6 @@ export const MCP_SERVER = {
     "Read-only information about UPAI Labs Foundation, a not-for-profit in Lucknow, India, and its communities AI Community Lucknow and Lucknow AI Labs: organisation details, events, open-source projects, FAQs and page text.",
 } as const;
 
-export const PAGE_PATHS = ["/", "/about", "/what-we-do", "/events", "/partner", "/join", "/projects", "/faqs", "/support", "/governance", "/contact_us"] as const;
 
 export const AGENT_TOOLS = [
   {
@@ -63,7 +63,7 @@ export const AGENT_TOOLS = [
     description: "Get the text of a page on upailabs.org as Markdown.",
     inputSchema: {
       type: "object",
-      properties: { path: { type: "string", enum: [...PAGE_PATHS], description: "Page path, e.g. /about." } },
+      properties: { path: { type: "string", enum: [...MARKDOWN_PATHS], description: "Page path, e.g. /about." } },
       required: ["path"],
       additionalProperties: false,
     },

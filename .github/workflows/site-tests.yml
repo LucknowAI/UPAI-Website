@@ -12,17 +12,21 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npm run build
+      # The runner image lists Microsoft's package repository, which this site does not
+      # use. When it is down, apt fails and Playwright cannot install Chromium's libraries.
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: playwright-report/

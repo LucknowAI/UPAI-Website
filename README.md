@@ -6,7 +6,7 @@ The Lucknow AI Labs chapter site is a separate repository: [LucknowAI/lucknowai.
 
 ## Run it on your computer
 
-Needs Node.js 20 or newer.
+Needs Node.js 22 (what Hostinger runs).
 
 ```bash
 npm ci
@@ -14,6 +14,16 @@ npm run dev
 ```
 
 Open <http://localhost:3000>.
+
+### Checks before a pull request
+
+```bash
+npm run lint    # ESLint with the Next.js rules
+npm run build   # also type-checks
+npm test        # Playwright: every page on a phone and a desktop, using your installed Chrome
+```
+
+`PLAYWRIGHT_BASE_URL=https://upailabs.org npm test` runs the same checks against the live site. GitHub runs lint, build and tests on every pull request.
 
 ### Contact form
 
@@ -32,15 +42,19 @@ On Hostinger the same variables are set in hPanel: Websites → upailabs.org →
 
 | Path | What it is |
 |:--|:--|
-| `app/` | Pages: home, `about`, `events`, `labs` (chapters), `research`, `projects`, `blogs`, `faqs`, `contact_us`, `privacy` |
+| `app/` | Pages: home, `about`, `what-we-do`, `events`, `partner`, `join`, `support`, `governance`, `research`, `projects`, `faqs`, `contact_us`, `blogs` and the policy pages |
 | `app/api/contact/route.ts` | Contact form endpoint |
 | `app/api/fetch-blog/route.ts` | Loads Medium articles for the blog reader |
 | `components/sections/` | Page sections |
 | `content/events.json` | **All events** (copied from the Lucknow AI Labs site, see below) |
 | `content/projects.ts` | Open-source projects |
 | `content/partners.ts` | Partner logos (only with the partner's agreement) |
-| `Data/faqdata.json` | FAQs |
+| `content/faqs.json` | FAQs |
+| `content/*.ts` | All other copy and facts: organisation, communities and member counts, support, partners, people, governance |
+| `lib/site-pages.ts` | **Every page in one list**: title, last-changed date, and whether it has a Markdown version for AI agents. The sitemap, Markdown pages, Link headers, MCP tool and tests read it. Add a new page here. |
 | `lib/events.ts`, `lib/contact.ts` | Helpers shared by pages and the API |
+| `lib/agent-content.ts`, `app/md`, `app/mcp`, `middleware.ts` | Markdown versions of pages, llms.txt and the MCP server for AI agents |
+| `tests/` | Playwright tests |
 | `public/` | Images. Compress photos to about 1600 px wide before adding them. |
 
 The numbers on the home page (events, hackathons, projects) are calculated from the content files, so they always match what the site lists.
